@@ -385,6 +385,12 @@
           "text": "При сборке читаю размеры WebP, чтобы браузер сразу отвёл место под снимки. В галерее сначала показываю 12 миниатюр. Когда посетитель открывает фото, загружаю его в полном размере и заранее запрашиваю следующий кадр. Для просмотра деталей добавил зум колёсиком мыши и жестом двумя пальцами.",
           "titleEn": "Loading a 46-photo gallery",
           "textEn": "At build time, I read the WebP dimensions so the browser can reserve space for each image. The gallery starts with 12 thumbnails. Opening a photo loads the full image and preloads the next one. Visitors can zoom with the mouse wheel or a pinch gesture."
+        },
+        {
+          "title": "Почему HTML загружается последним",
+          "text": "Настроил публикацию на REG.RU одной командой npm run deploy. Скрипт проверяет код, собирает статический сайт и через rsync по SSH передаёт только изменившиеся файлы. Сначала загружает стили, скрипты и изображения, затем HTML. Так к моменту обновления страниц все файлы, на которые они ссылаются, уже есть на сервере.",
+          "titleEn": "Why HTML goes up last",
+          "textEn": "I set up a single command, npm run deploy, to publish the site to REG.RU. It checks the code, builds the static site and uses rsync over SSH to transfer only changed files. Stylesheets, scripts and images go up first, followed by HTML. By the time visitors see the updated pages, the files those pages reference are already on the server."
         }
       ],
       "titleEn": "Tsekh Klimata",
