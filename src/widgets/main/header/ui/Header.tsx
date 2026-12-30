@@ -1,36 +1,38 @@
 import './style.css'
 
+import type { ILocaleProps } from '@/shared/config'
+import { messages } from '@/shared/i18n'
+
 import background from './header-bg.webp'
 
-export const Header = () => {
+export const Header = ({ locale }: ILocaleProps) => {
+  const t = messages[locale]
   return (
     <header className="header">
       <link rel="preload" as="image" href={background.src} fetchPriority="high" />
       <div className="container header__wrapper">
         <p className="header__status">
           <span className="header__dot" aria-hidden="true" />
-          Открыт к работе
+          {t.available}
         </p>
 
         <h1 className="header__title">
           <strong>
-            Максим Иваненко<em aria-hidden="true">_</em>
+            {t.name}
+            <em aria-hidden="true">_</em>
           </strong>
           <span className="visually-hidden">, </span>
-          фронтенд-разработчик
+          {t.headingRole}
         </h1>
 
-        <p className="header__text">
-          Больше трёх лет в вебе: от вёрстки лендингов по макетам до интерфейсов на React и Next.js.
-          Насмотренность помогает замечать мелочи, из которых складывается аккуратный сайт
-        </p>
+        <p className="header__text">{t.hero}</p>
 
         <div className="actions">
           <a href="#projects" className="btn">
-            Смотреть проекты
+            {t.seeProjects}
           </a>
           <a href="#contact" className="btn btn--ghost">
-            Связаться
+            {t.getInTouch}
           </a>
         </div>
       </div>

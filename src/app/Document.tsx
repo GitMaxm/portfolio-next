@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { Onest } from 'next/font/google'
 import type { ReactNode } from 'react'
 
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/shared/config'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, type TLocale } from '@/shared/config'
 
 const onest = Onest({
   subsets: ['latin', 'cyrillic'],
@@ -43,9 +43,9 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function Document({ children, locale = 'ru' }: { children: ReactNode; locale?: TLocale }) {
   return (
-    <html lang="ru" className={onest.variable}>
+    <html lang={locale} className={onest.variable}>
       <body suppressHydrationWarning>{children}</body>
     </html>
   )

@@ -4,6 +4,8 @@ import { type ReactNode, useRef, useState } from 'react'
 import { FiMaximize2, FiX } from 'react-icons/fi'
 
 import { assetPath, PROJECT_IMAGES_URL } from '@/shared/config'
+import { messages } from '@/shared/i18n'
+import { useLocale } from '@/shared/ui/main'
 
 import styles from './AdminShowcase.module.css'
 
@@ -15,6 +17,7 @@ interface IScreenshotProps {
 }
 
 export const Screenshot = ({ title, children, fullSrc, id }: IScreenshotProps) => {
+  const t = messages[useLocale()]
   const [open, setOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
 
@@ -32,7 +35,7 @@ export const Screenshot = ({ title, children, fullSrc, id }: IScreenshotProps) =
           {children}
           <span>
             <FiMaximize2 aria-hidden />
-            Увеличить скриншот
+            {t.zoom}
           </span>
         </button>
       </figure>
@@ -49,11 +52,11 @@ export const Screenshot = ({ title, children, fullSrc, id }: IScreenshotProps) =
       >
         <header>
           {title}
-          <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+          <button type="button" aria-label={t.close} onClick={() => dialog.current?.close()}>
             <FiX aria-hidden />
           </button>
         </header>
-        <div key={title} tabIndex={0} role="region" aria-label="Увеличенный скриншот">
+        <div key={title} tabIndex={0} role="region" aria-label={t.zoomed}>
           {open && <img src={fullSrc} alt={title} />}
         </div>
       </dialog>
@@ -67,13 +70,14 @@ interface ICaseGalleryProps {
 }
 
 export const CaseGallery = ({ title, images }: ICaseGalleryProps) => {
+  const t = messages[useLocale()]
   const [index, setIndex] = useState(0)
 
   if (!images.length) {
     return null
   }
 
-  const label = images.length > 1 ? `${title}, ${index + 1} из ${images.length}` : title
+  const label = images.length > 1 ? `${title}, ${index + 1} ${t.of} ${images.length}` : title
 
   return (
     <>
@@ -91,13 +95,13 @@ export const CaseGallery = ({ title, images }: ICaseGalleryProps) => {
         />
       </Screenshot>
       {images.length > 1 && (
-        <div className={styles.thumbs} role="group" aria-label={`Скриншоты. ${title}`}>
+        <div className={styles.thumbs} role="group" aria-label={`${t.screenshots}. ${title}`}>
           {images.map((image, i) => (
             <button
               type="button"
               key={i}
               aria-pressed={index === i}
-              aria-label={`Скриншот ${i + 1} из ${images.length}`}
+              aria-label={`${t.screenshot} ${i + 1} ${t.of} ${images.length}`}
               onClick={() => setIndex(i)}
             >
               <img

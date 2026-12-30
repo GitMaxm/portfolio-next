@@ -4,6 +4,7 @@ import type { ISkillCardProps } from './types'
 
 export const SkillCard = ({
   skill,
+  levelLabel,
   compact = false,
   showLevel = true,
   headingAs: Heading = 'h3',
@@ -20,7 +21,9 @@ export const SkillCard = ({
           />
         </div>
         <Heading className="skill-name">{skill.name}</Heading>
-        {showLevel && <span className={`skill-level ${getLevelClass(skill.level)}`}>{skill.level}</span>}
+        {showLevel && (
+          <span className={`skill-level ${getLevelClass(skill.level)}`}>{levelLabel ?? skill.level}</span>
+        )}
       </div>
       {!compact && <p className="skill-description">{skill.description}</p>}
     </li>

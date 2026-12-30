@@ -5,12 +5,16 @@ import './style.scss'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-import { PUBLIC_NAV_LINKS } from '@/shared/config'
+import { assetPath, getNavigation, localPath } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 import type { INavigationLink } from '@/shared/model'
-import { BtnDarkMode } from '@/shared/ui/main'
+import { BtnDarkMode, useLocale } from '@/shared/ui/main'
 
-export const NavBar = () => {
-  const pathname = usePathname()
+export const NavBar = ({ switchable = false }: { switchable?: boolean }) => {
+  const locale = useLocale()
+  const current = usePathname()
+  const pathname = locale === 'en' ? current.slice(3) || '/' : current
+  const other = locale === 'en' ? 'ru' : 'en'
 
   const activeLink = 'nav-list__link nav-list__link--active'
   const normalLink = 'nav-list__link'
@@ -24,7 +28,7 @@ export const NavBar = () => {
     <nav className="nav">
       <div className="container">
         <div className="nav-row">
-          <Link href="/" className="logo">
+          <Link href={localPath(locale, '/')} className="logo">
             <svg className="logo__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
               <rect width="32" height="32" rx="7" fill="#171718" />
               <rect
@@ -47,16 +51,33 @@ export const NavBar = () => {
               />
               <rect x="19.5" y="20.4" width="7" height="4.2" rx="1" fill="#9da1ff" />
             </svg>
-            <strong>Максим Иваненко</strong>
+            <strong>{messages[locale].name}</strong>
           </Link>
 
-          <BtnDarkMode />
+          <div className="nav-actions">
+            {switchable && (
+              <a
+                className="nav-language"
+                href={assetPath(localPath(other, pathname))}
+                hrefLang={other}
+                lang={other}
+                aria-label={messages[other].switchLanguage}
+                onClick={event => {
+                  event.currentTarget.search = window.location.search
+                  event.currentTarget.hash = window.location.hash
+                }}
+              >
+                {other.toUpperCase()}
+              </a>
+            )}
+            <BtnDarkMode />
+          </div>
 
           <ul className="nav-list">
-            {PUBLIC_NAV_LINKS.map(item => (
+            {getNavigation(locale).map(item => (
               <li key={item.href} className="nav-list__item">
                 <Link
-                  href={item.href}
+                  href={localPath(locale, item.href)}
                   className={isActive(item) ? activeLink : normalLink}
                   title={item.title}
                   aria-current={isCurrent(item) ? 'page' : isActive(item) ? 'true' : undefined}

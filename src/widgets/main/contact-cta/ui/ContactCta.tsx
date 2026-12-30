@@ -2,18 +2,18 @@ import './style.css'
 
 import { FiSend } from 'react-icons/fi'
 
+import type { ILocaleProps } from '@/shared/config'
 import { CONTACTS } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 import { CopyButton } from '@/shared/ui/main'
 
-export const ContactCta = () => {
+export const ContactCta = ({ locale }: ILocaleProps) => {
+  const t = messages[locale]
   return (
     <div className="contact-cta">
       <div className="contact-cta__text">
-        <h2 className="contact-cta__title">Расскажите, что нужно сделать</h2>
-        <p className="contact-cta__lead">
-          Доработать существующий проект или собрать новый с нуля. Отвечаю в тот же день и предлагаю, как
-          решить задачу.
-        </p>
+        <h2 className="contact-cta__title">{t.cta}</h2>
+        <p className="contact-cta__lead">{t.ctaText}</p>
       </div>
 
       <div className="contact-cta__actions">
@@ -24,14 +24,14 @@ export const ContactCta = () => {
           rel="noopener noreferrer"
         >
           <FiSend aria-hidden="true" />
-          Написать в Telegram
+          {t.telegram}
         </a>
 
         <div className="contact-cta__email">
           <a className="link" href={CONTACTS.emailLink}>
             {CONTACTS.email}
           </a>
-          <CopyButton value={CONTACTS.email} label="Скопировать почту" />
+          <CopyButton value={CONTACTS.email} label={t.copy} />
         </div>
       </div>
     </div>

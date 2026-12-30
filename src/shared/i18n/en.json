@@ -1,0 +1,140 @@
+{
+  "name": "Maksim Ivanenko",
+  "role": "Frontend developer",
+  "location": "Moscow, Russia",
+  "city": "Moscow",
+  "skip": "Skip to content",
+  "open": "Open",
+  "footerNav": "Footer navigation",
+  "source": "Site source on GitHub",
+  "theme": "Dark mode",
+  "copy": "Copy email address",
+  "copied": "Copied",
+  "failed": "Copy failed. Select the address manually.",
+  "allProjects": "All projects",
+  "projects": "Projects",
+  "featured": "Selected projects",
+  "demoCode": "Demo and code",
+  "demo": "Demo",
+  "code": "Code on GitHub",
+  "filter": "Filter by technology",
+  "all": "All",
+  "markup": "HTML & CSS",
+  "empty": "No projects in this category yet",
+  "platform": "Platform",
+  "stack": "Tech stack",
+  "tools": "Tools",
+  "libraries": "Libraries",
+  "viewAdmin": "Explore the admin panel",
+  "visit": "Visit website",
+  "more": "Other projects",
+  "missing": "Project not found",
+  "screenshot": "Screenshot",
+  "screenshots": "Screenshots",
+  "of": "of",
+  "zoom": "Enlarge screenshot",
+  "close": "Close",
+  "zoomed": "Enlarged screenshot",
+  "contacts": "Contact",
+  "projectsMeta": "Explore Maksim Ivanenko’s landing pages, React and Next.js websites and native apps, with demos and source code where available.",
+  "contactsMeta": "Contact Maksim Ivanenko, a frontend developer based in Moscow, by email or Telegram about new or existing projects.",
+  "homeTitle": "Maksim Ivanenko, frontend developer",
+  "homeDescription": "Frontend developer Maksim Ivanenko’s portfolio. React, Next.js, TypeScript and Web Components, with case studies, demos and source code.",
+  "about": "About me",
+  "resume": "Resume on hh.ru",
+  "skills": "Skills",
+  "skillsIntro": "I work mainly with React, Next.js and TypeScript. Here are the languages, libraries and tools I use.",
+  "available": "Available for work",
+  "seeProjects": "View projects",
+  "getInTouch": "Get in touch",
+  "cta": "Tell me about your project",
+  "telegram": "Message me on Telegram",
+  "email": "Email",
+  "cityLabel": "City",
+  "fast": "The quickest way to reach me. I reply the same day.",
+  "attachments": "For detailed briefs and attachments",
+  "repo": "Source code for my projects and this site",
+  "zone": "Moscow time, UTC+3",
+  "adminTitle": "How I update my portfolio",
+  "adminScreens": "Admin panel screens",
+  "publish": "How updates go live",
+  "categories": {
+    "core": "Core technologies",
+    "markup": "Markup and styling",
+    "tools": "Libraries and tools"
+  },
+  "levels": {
+    "уверенный": "Proficient",
+    "практический": "Working knowledge",
+    "базовый": "Basic"
+  },
+  "projectCount": [
+    "project",
+    "projects",
+    "projects"
+  ],
+  "preview": "From landing pages to web apps. Each project includes a description, its tech stack and links to a demo or code where available.",
+  "headingRole": "frontend developer",
+  "siteNote": "I built this site too",
+  "how": "How it works",
+  "write": "Tell me what you need",
+  "siteText": "I built it with Next.js, TypeScript and Feature-Sliced Design. My local admin panel lets me edit projects and skills and capture cover images directly from a URL.",
+  "bio": {
+    "intro": "I’ve spent over",
+    "experience": "three years",
+    "background": "building for the web. I started by turning Figma designs into landing pages and learning to get the details right. Today I work as a frontend developer.",
+    "design": "I study how other people build websites, emails and banners. That helps me spot uneven spacing, buttons that don’t look clickable and interactions that get in the way.",
+    "workWith": "I use",
+    "stack": "React, Next.js and TypeScript",
+    "development": " for everything from markup to data, routing and state. I’ve worked with native Web Components, built the admin panel for this site with automated screenshots and developed a macOS app. I use AI tools where they save time.",
+    "availability": "I’m available to improve an existing project or build one from scratch.",
+    "invitation": ". I’ll look into it and suggest an approach."
+  },
+  "hero": "I’ve spent over three years building everything from landing pages to React and Next.js interfaces. I pay attention to the small details that make a site feel polished.",
+  "ctaText": "Whether you’re improving an existing site or starting from scratch, I’ll reply the same day with a suggested approach.",
+  "projectsIntro": "Browse landing pages, React and Next.js web apps and native apps. Open a project to see its details and any available demos and source code.",
+  "contactIntro": "Send me a message on Telegram or by email. Tell me about your project and I’ll reply the same day with a suggested approach.",
+  "adminIntro": "I wanted to add projects without editing code and still publish a static site. So I built an admin panel that runs locally on my computer.",
+  "publishText": "The admin panel saves changes to JSON. Pushing to GitHub runs tests and content checks. A missing cover or duplicate project ID stops publication. Once checks pass, Next.js builds the site for GitHub Pages.",
+  "screens": [
+    {
+      "title": "Featured projects",
+      "text": "I can choose up to three projects and reorder them to show a client the work most relevant to their brief.",
+      "alt": "Three featured projects with reorder controls and a list of other projects"
+    },
+    {
+      "title": "Project editor",
+      "text": "As I fill out the form, I can see exactly how the card will look in the catalog. Both views use the same React component.",
+      "alt": "SneakMax form on the left and a preview of its project card on the right"
+    },
+    {
+      "title": "Cover from a URL",
+      "text": "I paste a link and Playwright takes a screenshot in Chrome. When I save, Sharp creates two WebP images for the catalog and project page.",
+      "alt": "Cover URL field, screenshot button and updated card"
+    },
+    {
+      "title": "Backups",
+      "text": "The panel backs up data and covers before saving. If I delete a project by mistake, I can restore one of the last five versions.",
+      "alt": "Backup history with dates, labels and restore controls"
+    }
+  ],
+  "switchLanguage": "Switch to English",
+  "navigation": {
+    "home": {
+      "label": "Home",
+      "title": "About me and my skills"
+    },
+    "projects": {
+      "label": "Projects",
+      "title": "My work"
+    },
+    "contacts": {
+      "label": "Contact",
+      "title": "How to reach me"
+    },
+    "admin": {
+      "label": "Admin",
+      "title": "Admin panel"
+    }
+  }
+}

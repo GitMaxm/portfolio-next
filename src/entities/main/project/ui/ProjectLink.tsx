@@ -21,7 +21,7 @@ export const ProjectLink = (props: IProjectLinkProps) => {
   const pathname = usePathname()
   const link = <Link {...props} />
 
-  if (pathname === '/') {
+  if (pathname === '/' || pathname === '/en/') {
     return link
   }
 

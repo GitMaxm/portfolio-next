@@ -10,6 +10,7 @@ export interface ISkillIconProps {
 
 export interface ISkillCardProps {
   skill: ISkill
+  levelLabel?: string
   compact?: boolean
   showLevel?: boolean
   headingAs?: 'h3' | 'h4'

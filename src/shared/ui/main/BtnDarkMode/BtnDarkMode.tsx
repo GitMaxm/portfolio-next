@@ -3,10 +3,13 @@
 import './style.css'
 
 import { assetPath } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 
+import { useLocale } from '../Locale'
 import { useDarkMode } from './hooks/useDarkMode'
 
 export const BtnDarkMode = () => {
+  const t = messages[useLocale()]
   const { isDark, handleDarkModeClick } = useDarkMode()
 
   return (
@@ -14,7 +17,7 @@ export const BtnDarkMode = () => {
       type="button"
       className="dark-mode-btn"
       onClick={handleDarkModeClick}
-      aria-label="Тёмная тема"
+      aria-label={t.theme}
       aria-pressed={isDark ?? undefined}
     >
       <img

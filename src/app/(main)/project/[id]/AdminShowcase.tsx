@@ -4,6 +4,9 @@ import Image from 'next/image'
 import { useState } from 'react'
 import { FiChevronRight } from 'react-icons/fi'
 
+import { messages } from '@/shared/i18n'
+import { useLocale } from '@/shared/ui/main'
+
 import styles from './AdminShowcase.module.css'
 import cover from './screens/cover.webp'
 import editing from './screens/editing.webp'
@@ -11,34 +14,11 @@ import history from './screens/history.webp'
 import selection from './screens/selection.webp'
 import { Screenshot } from './Screenshot'
 
-const screens = [
-  {
-    title: 'Подборка на главной',
-    text: 'Выбираю до трёх работ и меняю их порядок. Так я могу показать заказчику самые близкие к его задаче проекты.',
-    image: selection,
-    alt: 'Три выбранные работы с кнопками перестановки и список остальных проектов',
-  },
-  {
-    title: 'Редактор проекта',
-    text: 'Пока заполняю форму, вижу карточку такой, какой она будет в каталоге. Для предпросмотра использую тот же компонент React.',
-    image: editing,
-    alt: 'Форма проекта SneakMax слева и предпросмотр карточки справа',
-  },
-  {
-    title: 'Обложка по ссылке',
-    text: 'Вставляю ссылку на сайт. Playwright открывает его в Chrome и делает снимок. При сохранении Sharp готовит две версии WebP для каталога и страницы проекта.',
-    image: cover,
-    alt: 'Поле обложки, кнопка съёмки скриншота и карточка с новой картинкой',
-  },
-  {
-    title: 'Резервные копии',
-    text: 'Перед сохранением админка делает копию данных и обложек. Если случайно удалю проект, могу вернуть контент к одной из пяти последних версий.',
-    image: history,
-    alt: 'История изменений с датами, названиями записей и кнопками восстановления',
-  },
-]
+const images = [selection, editing, cover, history]
 
 export const AdminShowcase = () => {
+  const t = messages[useLocale()]
+  const screens = t.screens.map((screen, i) => ({ ...screen, image: images[i] }))
   const [selected, setSelected] = useState(0)
   const [requested, setRequested] = useState(0)
   const [loaded, setLoaded] = useState<number[]>([])
@@ -46,14 +26,11 @@ export const AdminShowcase = () => {
 
   return (
     <section id="admin-demo" className={styles.demo} aria-labelledby="admin-title">
-      <h2 id="admin-title">Как я обновляю портфолио</h2>
-      <p className={styles.intro}>
-        Я хотел добавлять работы без правок в коде и оставить сайт статическим. Поэтому сделал админку,
-        которая запускается только на моём компьютере.
-      </p>
+      <h2 id="admin-title">{t.adminTitle}</h2>
+      <p className={styles.intro}>{t.adminIntro}</p>
 
       <div className={styles.gallery}>
-        <div className={styles.options} role="group" aria-label="Экраны админки">
+        <div className={styles.options} role="group" aria-label={t.adminScreens}>
           {screens.map(({ title, text }, index) => (
             <button
               type="button"
@@ -111,12 +88,8 @@ export const AdminShowcase = () => {
       </div>
 
       <div className={styles.result}>
-        <h3>Как изменения попадают на сайт</h3>
-        <p>
-          Админка записывает правки в JSON. После отправки изменений в GitHub автоматически запускаются тесты
-          и проверка контента. Если потерялась обложка или повторяется ID проекта, публикация останавливается.
-          Когда всё в порядке, Next.js собирает страницы для GitHub Pages.
-        </p>
+        <h3>{t.publish}</h3>
+        <p>{t.publishText}</p>
       </div>
     </section>
   )

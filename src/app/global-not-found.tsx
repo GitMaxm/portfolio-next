@@ -9,6 +9,7 @@ import { THEME_INIT_SCRIPT } from '@/shared/ui/main'
 import { Footer } from '@/widgets/main/footer'
 import { NavBar } from '@/widgets/main/navbar'
 
+import Document from './Document'
 import styles from './styles/not-found.module.css'
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <>
+    <Document>
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 
       <a href="#main" className="skip-link">
@@ -61,6 +62,6 @@ export default function NotFound() {
       </main>
 
       <Footer />
-    </>
+    </Document>
   )
 }

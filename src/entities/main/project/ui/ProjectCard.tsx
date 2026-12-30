@@ -1,6 +1,7 @@
 import './style.css'
 
-import { assetPath, PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL } from '@/shared/config'
+import { assetPath, localPath, PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL, type TLocale } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 
 import type { IProjectLinks } from '../model/types'
 import { ProjectLink } from './ProjectLink'
@@ -8,26 +9,27 @@ import type { IProjectCardProps } from './types'
 
 const VISIBLE_TOOLS = 4
 
-const getLinksLabel = ({ preview, gitHub }: IProjectLinks): string | null => {
+const getLinksLabel = ({ preview, gitHub }: IProjectLinks, locale: TLocale): string | null => {
+  const t = messages[locale]
   if (preview && gitHub) {
-    return 'Демо и код'
+    return t.demoCode
   }
 
   if (preview) {
-    return 'Демо'
+    return t.demo
   }
 
-  return gitHub ? 'Код на GitHub' : null
+  return gitHub ? t.code : null
 }
 
-export const ProjectCard = ({ project, previewUrl, priority }: IProjectCardProps) => {
+export const ProjectCard = ({ project, locale = 'ru', previewUrl, priority }: IProjectCardProps) => {
   const cover = project.image?.preview ?? project.image?.main
-  const linksLabel = getLinksLabel(project.links)
+  const linksLabel = getLinksLabel(project.links, locale)
   const tools = (project.tools ?? []).filter(tool => tool !== project.stack)
 
   return (
     <li className="project">
-      <ProjectLink href={`/project/${project.id}/`}>
+      <ProjectLink href={localPath(locale, `/project/${project.id}/`)}>
         {(cover || previewUrl) && (
           <div className="project-img-container">
             <img

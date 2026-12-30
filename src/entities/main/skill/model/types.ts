@@ -14,6 +14,8 @@ export interface ISkill {
   /** Строка d одиночного <path> в сетке 24×24 (формат Simple Icons). */
   iconPath: string
   iconColor: string
+  nameEn?: string
+  descriptionEn?: string
   iconViewBox?: string
 }
 

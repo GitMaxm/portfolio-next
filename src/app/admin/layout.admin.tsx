@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Sidebar } from '@/widgets/admin/sidebar'
 
+import Document from '../Document'
 import styles from './styles/admin.module.scss'
 
 const jetBrainsMono = JetBrains_Mono({
@@ -23,12 +24,14 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`${jetBrainsMono.variable} ${styles.adminLayout}`}>
-      <Sidebar />
+    <Document>
+      <div className={`${jetBrainsMono.variable} ${styles.adminLayout}`}>
+        <Sidebar />
 
-      <main className={styles.adminContent}>
-        <div className={styles.adminContentInner}>{children}</div>
-      </main>
-    </div>
+        <main className={styles.adminContent}>
+          <div className={styles.adminContentInner}>{children}</div>
+        </main>
+      </div>
+    </Document>
   )
 }

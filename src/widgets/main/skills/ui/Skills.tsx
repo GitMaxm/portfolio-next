@@ -1,12 +1,15 @@
 import './style.css'
 
-import { SKILL_CATEGORIES, SkillCard } from '@/entities/main/skill'
+import { SkillCard } from '@/entities/main/skill'
 import { skillsContent } from '@/features/main/portfolio-content'
+import type { ILocaleProps } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 import { SectionHead } from '@/shared/ui/main'
 
-export const Skills = () => {
-  const skills = skillsContent.getSkills()
-  const groups = Object.entries(SKILL_CATEGORIES)
+export const Skills = ({ locale }: ILocaleProps) => {
+  const t = messages[locale]
+  const skills = skillsContent.getSkills(locale)
+  const groups = Object.entries(t.categories)
     .map(([id, title]) => ({
       id,
       title,
@@ -18,9 +21,7 @@ export const Skills = () => {
 
   return (
     <div className="skills">
-      <SectionHead title="Мои навыки">
-        Основной стек: React и Next.js на TypeScript, вокруг него вёрстка и инструменты.
-      </SectionHead>
+      <SectionHead title={t.skills}>{t.skillsIntro}</SectionHead>
 
       <div className="skills-groups">
         {groups.map(group => (
@@ -34,6 +35,7 @@ export const Skills = () => {
                 <SkillCard
                   key={skill.id}
                   skill={skill}
+                  levelLabel={t.levels[skill.level]}
                   compact={group.compact}
                   showLevel={hasDifferentLevels}
                   headingAs="h4"

@@ -16,6 +16,8 @@ export interface IProjectLinks {
 export interface ICaseBlock {
   title: string
   text: string
+  titleEn?: string
+  textEn?: string
   image?: string
   images?: string[]
 }
@@ -28,6 +30,8 @@ export interface IProject {
   tools: string[]
   image: IProjectImage
   links: IProjectLinks
+  titleEn?: string
+  descriptionEn?: string
   draft?: boolean
   libraries?: string[]
   blocks?: ICaseBlock[]

@@ -2,7 +2,7 @@ import './style.css'
 
 import { SOCIAL_LINKS } from '@/shared/config'
 
-export const SocialLinks = () => {
+export const SocialLinks = ({ label }: { label: string }) => {
   return (
     <ul className="social">
       {SOCIAL_LINKS.map(({ title, url, icon }) => (
@@ -11,7 +11,7 @@ export const SocialLinks = () => {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Открыть ${title}`}
+            aria-label={`${label} ${title}`}
             className="social-link"
           >
             {icon}

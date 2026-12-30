@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 
-import { SITE_NAME } from '@/shared/config'
+import { localPath, type TLocale } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 
 interface IPageMetadata {
+  locale: TLocale
   title: string
   description: string
   path: string
@@ -11,22 +13,28 @@ interface IPageMetadata {
 }
 
 export const pageMetadata = ({
+  locale,
   title,
   description,
   path,
-  image = { url: '/img/og/cover.png', width: 1200, height: 630, alt: SITE_NAME },
+  image = { url: '/img/og/cover.png', width: 1200, height: 630, alt: messages[locale].name },
   type = 'website',
 }: IPageMetadata): Metadata => ({
-  title,
+  title: { absolute: path === '/' ? title : title + ' | ' + messages[locale].name },
   description,
-  alternates: { canonical: path },
+  authors: [{ name: messages[locale].name, url: localPath(locale, '/') }],
+  creator: messages[locale].name,
+  alternates: {
+    canonical: localPath(locale, path),
+    languages: { ru: path, en: localPath('en', path), 'x-default': path },
+  },
   openGraph: {
     type,
-    locale: 'ru_RU',
-    siteName: SITE_NAME,
+    locale: locale === 'ru' ? 'ru_RU' : 'en_US',
+    siteName: messages[locale].name,
     title,
     description,
-    url: path,
+    url: localPath(locale, path),
     images: [image],
   },
   twitter: {

@@ -1,6 +1,7 @@
 export { CONTENT_API_URL } from './api'
 export { CONTACTS } from './contacts'
-export { ADMIN_NAV_LINKS, NAVIGATION_LINKS, PUBLIC_NAV_LINKS } from './navigation'
+export { type ILocaleProps, localPath, type TLocale } from './locale'
+export { ADMIN_NAV_LINKS, getNavigation } from './navigation'
 export { PROJECT_PROPERTIES_NAME, THEAD_TABLE } from './projectPropertiesName'
 export {
   assetPath,

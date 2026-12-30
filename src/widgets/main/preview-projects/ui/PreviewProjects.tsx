@@ -5,23 +5,23 @@ import { FiArrowRight } from 'react-icons/fi'
 
 import { ProjectGrid } from '@/entities/main/project'
 import { projectsContent } from '@/features/main/portfolio-content'
+import { type ILocaleProps, localPath } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 import { SectionHead } from '@/shared/ui/main'
 
-export const PreviewProjects = () => {
-  const featuredProjects = projectsContent.getFeatured()
+export const PreviewProjects = ({ locale }: ILocaleProps) => {
+  const t = messages[locale]
+  const featuredProjects = projectsContent(locale).getFeatured()
 
   return (
     <div className="portfolio-preview">
-      <SectionHead title={featuredProjects.length ? 'Избранные проекты' : 'Проекты'}>
-        От вёрстки лендингов до приложений на React. На странице каждой работы можно посмотреть стек и
-        исходный код.
-      </SectionHead>
+      <SectionHead title={featuredProjects.length ? t.featured : t.projects}>{t.preview}</SectionHead>
 
-      <ProjectGrid projects={featuredProjects} trio />
+      <ProjectGrid locale={locale} projects={featuredProjects} trio />
 
       <div className="portfolio-preview__more">
-        <Link href="/projects/" className="btn btn--more">
-          Все проекты
+        <Link href={localPath(locale, '/projects/')} className="btn btn--more">
+          {t.allProjects}
           <FiArrowRight aria-hidden="true" />
         </Link>
       </div>

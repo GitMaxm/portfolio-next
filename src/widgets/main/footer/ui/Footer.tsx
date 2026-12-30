@@ -2,10 +2,13 @@ import './style.css'
 
 import Link from 'next/link'
 
-import { CONTACTS, PUBLIC_NAV_LINKS, SITE_REPO_URL } from '@/shared/config'
+import type { ILocaleProps } from '@/shared/config'
+import { CONTACTS, getNavigation, localPath, SITE_REPO_URL } from '@/shared/config'
+import { messages } from '@/shared/i18n'
 import { SocialLinks } from '@/shared/ui/main'
 
-export const Footer = () => {
+export const Footer = ({ locale = 'ru' }: Partial<ILocaleProps>) => {
+  const t = messages[locale]
   const year = new Date().getFullYear()
 
   return (
@@ -13,25 +16,29 @@ export const Footer = () => {
       <div className="container">
         <div className="footer__wrapper">
           <div className="footer__brand">
-            <span className="footer__name">Максим Иваненко</span>
-            <span className="footer__role">Фронтенд-разработчик · {CONTACTS.location}</span>
+            <span className="footer__name">{t.name}</span>
+            <span className="footer__role">
+              {t.role} · {t.location}
+            </span>
           </div>
 
-          <nav className="footer__nav" aria-label="Навигация в подвале">
-            {PUBLIC_NAV_LINKS.map(item => (
-              <Link key={item.href} href={item.href} title={item.title}>
+          <nav className="footer__nav" aria-label={t.footerNav}>
+            {getNavigation(locale).map(item => (
+              <Link key={item.href} href={localPath(locale, item.href)} title={item.title}>
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <SocialLinks />
+          <SocialLinks label={t.open} />
         </div>
 
         <div className="footer__bottom">
-          <span>© {year} Максим Иваненко</span>
+          <span>
+            © {year} {t.name}
+          </span>
           <a href={SITE_REPO_URL} target="_blank" rel="noopener noreferrer">
-            Код сайта на GitHub
+            {t.source}
           </a>
           <a href={CONTACTS.emailLink}>{CONTACTS.email}</a>
         </div>
