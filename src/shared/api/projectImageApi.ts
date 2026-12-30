@@ -17,7 +17,7 @@ interface IErrorResponse {
 const requestImage = async (
   url: string,
   options: TRequestOptions,
-): Promise<IProjectImageNames> => {
+): Promise<Response> => {
   const response = await fetch(url, options);
 
   if (!response.ok) {
@@ -26,23 +26,42 @@ const requestImage = async (
     throw new ApiError(response.status, url, payload.error);
   }
 
-  return response.json() as Promise<IProjectImageNames>;
+  return response;
 };
 
-export const uploadProjectImage = (file: File): Promise<IProjectImageNames> => {
+export const uploadProjectImage = async (file: File): Promise<IProjectImageNames> => {
   const body = new FormData();
 
   body.append('file', file);
 
-  return requestImage(UPLOAD_URL, { method: 'POST', body });
+  const response = await requestImage(UPLOAD_URL, { method: 'POST', body });
+
+  return response.json();
 };
 
-export const captureProjectImage = (url: string): Promise<IProjectImageNames> =>
-  requestImage(SCREENSHOT_URL, {
+export const uploadCaseImage = async (file: File): Promise<string> => {
+  const body = new FormData();
+
+  body.append('file', file);
+  body.append('purpose', 'case');
+
+  const response = await requestImage(UPLOAD_URL, { method: 'POST', body });
+
+  return response.json();
+};
+
+export const captureProjectImage = async (url: string): Promise<File> => {
+  const response = await requestImage(SCREENSHOT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ url }),
   });
+  const image = await response.blob();
+  const name = decodeURIComponent(response.headers.get('X-Image-Name') || 'project');
+  const extension = image.type === 'image/webp' ? 'webp' : 'png';
+
+  return new File([image], `${name}.${extension}`, { type: image.type });
+};
 
 export const cleanupProjectImages = async (names: (string | undefined)[]): Promise<void> => {
   const existing = names.filter(Boolean);

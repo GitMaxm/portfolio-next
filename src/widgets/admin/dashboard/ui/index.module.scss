@@ -102,8 +102,10 @@
   color: $color-text;
   transition: $transition-hover;
 
-  &:hover {
-    background-color: $color-bg-secondary;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: $color-bg-secondary;
+    }
   }
 
   &:focus-visible {
@@ -144,7 +146,12 @@
   white-space: nowrap;
 }
 
-.row:hover .rowGo,
+@media (hover: hover) and (pointer: fine) {
+  .row:hover .rowGo {
+    opacity: 1;
+  }
+}
+
 .row:focus-visible .rowGo {
   opacity: 1;
 }

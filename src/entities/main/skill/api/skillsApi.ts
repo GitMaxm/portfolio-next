@@ -18,11 +18,11 @@ export const skillsApi = {
     return apiClient.post<ISkill>(JSON_SERVER_URL, skill);
   },
 
-  updateSkill(skill: ISkill) {
-    return apiClient.put<ISkill>(JSON_SERVER_URL + skill.id, skill);
+  updateSkill(skill: ISkill, original: ISkill) {
+    return apiClient.put<ISkill>(JSON_SERVER_URL + skill.id, skill, original);
   },
 
-  deleteSkill(id: TSkillId) {
-    return apiClient.delete<unknown>(JSON_SERVER_URL + id);
+  deleteSkill(skill: ISkill) {
+    return apiClient.delete(JSON_SERVER_URL + skill.id, skill);
   }
 }

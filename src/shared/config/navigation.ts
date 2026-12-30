@@ -11,6 +11,7 @@ export const ADMIN_NAV_LINKS: INavigationLink[] = [
   { href: '/admin/', label: 'Обзор', title: 'Сводка по контенту' },
   { href: '/admin/projects/', label: 'Проекты', title: 'Управление проектами' },
   { href: '/admin/skills/', label: 'Навыки', title: 'Управление навыками' },
+  { href: '/admin/backups/', label: 'Резервные копии', title: 'Восстановление контента' },
 ];
 
 export const PUBLIC_NAV_LINKS = NAVIGATION_LINKS.filter(

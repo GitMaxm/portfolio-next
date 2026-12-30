@@ -1,6 +1,6 @@
 @use "@/shared/styles/variablesAdmin" as *;
 
-.toolsGrid {
+.grid {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -21,9 +21,11 @@
   transition: $transition-hover;
   user-select: none;
 
-  &:hover {
-    border: $border-hover;
-    color: $color-text;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border: $border-hover;
+      color: $color-text;
+    }
   }
 
   &:focus-visible {

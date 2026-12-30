@@ -41,8 +41,10 @@
   transition: color var(--hover);
 }
 
-.footer__nav a:hover {
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .footer__nav a:hover {
+    color: var(--text-white);
+  }
 }
 
 .footer__nav a:focus-visible {
@@ -68,8 +70,10 @@
   transition: color var(--hover);
 }
 
-.footer__bottom a:hover {
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .footer__bottom a:hover {
+    color: var(--text-white);
+  }
 }
 
 @media (max-width: 720px) {

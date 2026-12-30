@@ -22,8 +22,10 @@
   transition: background-color var(--hover), border-color var(--hover), color var(--hover), transform 0.16s var(--ease-out);
 }
 
-.btn:hover {
-  background-color: color-mix(in srgb, var(--accent) 86%, #000);
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background-color: color-mix(in srgb, var(--accent) 86%, #000);
+  }
 }
 
 .btn:active {
@@ -44,9 +46,11 @@ a.link {
   transition: text-decoration-color var(--hover);
 }
 
-a.link:hover {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
+@media (hover: hover) and (pointer: fine) {
+  a.link:hover {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+  }
 }
 
 a.link:focus-visible {
@@ -66,8 +70,10 @@ a.link--arrow svg {
   transition: transform var(--hover);
 }
 
-a.link--arrow:hover svg {
-  transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+  a.link--arrow:hover svg {
+    transform: translateX(3px);
+  }
 }
 
 .skip-link {

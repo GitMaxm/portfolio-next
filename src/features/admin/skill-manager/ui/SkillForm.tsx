@@ -1,7 +1,7 @@
 'use client'
 
-import { SKILL_LEVELS, SkillIcon } from "@/entities/main/skill"
-import { Button, FormField } from "@/shared/ui/admin"
+import { SKILL_CATEGORIES, SKILL_LEVELS, SkillIcon } from "@/entities/main/skill"
+import { EditorForm, FormField } from "@/shared/ui/admin"
 
 import type { ISkillFormProps } from "../model/types"
 import { useSkillForm } from "../model/useSkillForm"
@@ -21,22 +21,15 @@ export const SkillForm = ({ skill, mode = 'edit' }: ISkillFormProps) => {
     handleCancelClick,
   } = useSkillForm(skill, mode)
 
-  const submitLabel = isCreate ? 'Создать' : 'Сохранить'
-  const pendingLabel = isCreate ? 'Создание…' : 'Сохранение…'
-
   return (
-    <form
-      className={styles.form}
+    <EditorForm
+      recordId={skill?.id}
+      isCreate={isCreate}
+      isSubmitting={isSubmitting}
       onSubmit={handleFormSubmit}
+      onCancel={handleCancelClick}
       onInput={markDirty}
-      aria-busy={isSubmitting}
     >
-      {!isCreate && (
-        <FormField label="ID">
-          <span className={styles.idDisplay}>{skill?.id}</span>
-        </FormField>
-      )}
-
       <FormField htmlFor="s-name" label="Название">
         <input
           id="s-name"
@@ -46,6 +39,14 @@ export const SkillForm = ({ skill, mode = 'edit' }: ISkillFormProps) => {
           placeholder="Например, React"
           defaultValue={skill?.name ?? ''}
         />
+      </FormField>
+
+      <FormField htmlFor="s-category" label="Группа на главной">
+        <select id="s-category" name="category" defaultValue={skill?.category ?? 'tools'}>
+          {Object.entries(SKILL_CATEGORIES).map(([id, title]) => (
+            <option key={id} value={id}>{title}</option>
+          ))}
+        </select>
       </FormField>
 
       <FormField htmlFor="s-level" label="Уровень">
@@ -112,20 +113,6 @@ export const SkillForm = ({ skill, mode = 'edit' }: ISkillFormProps) => {
           </div>
         </div>
       </FormField>
-
-      <div className={styles.actions}>
-        <Button type="submit" variant="primary" disabled={isSubmitting}>
-          {isSubmitting ? pendingLabel : submitLabel}
-        </Button>
-
-        <Button
-          variant="secondary"
-          onClick={handleCancelClick}
-          disabled={isSubmitting}
-        >
-          Отмена
-        </Button>
-      </div>
-    </form>
+    </EditorForm>
   )
 }

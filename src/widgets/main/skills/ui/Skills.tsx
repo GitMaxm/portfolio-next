@@ -1,35 +1,17 @@
 import './style.css';
 
-import { type ISkill, SkillCard, skillsContent } from '@/entities/main/skill';
+import { SKILL_CATEGORIES, SkillCard } from '@/entities/main/skill';
+import { skillsContent } from '@/features/main/portfolio-content';
 import { SectionHead } from '@/shared/ui/main';
-
-interface ISkillGroup {
-  id: string;
-  title: string;
-  names: string[];
-  compact: boolean;
-}
-
-const SKILL_GROUPS: ISkillGroup[] = [
-  { id: 'core', title: 'Основа', names: ['React', 'Next.js', 'TypeScript', 'JavaScript'], compact: false },
-  { id: 'markup', title: 'Вёрстка', names: ['HTML5', 'CSS3', 'SCSS', 'Tailwind'], compact: true },
-  { id: 'tools', title: 'Библиотеки и инструменты', names: [], compact: true },
-];
-
-const groupSkills = (skills: ISkill[]) => {
-  const grouped = new Set(SKILL_GROUPS.flatMap((group) => group.names));
-
-  return SKILL_GROUPS.map((group) => ({
-    ...group,
-    skills: group.names.length
-      ? group.names.flatMap((name) => skills.filter((skill) => skill.name === name))
-      : skills.filter((skill) => !grouped.has(skill.name)),
-  })).filter((group) => group.skills.length > 0);
-};
 
 export const Skills = () => {
   const skills = skillsContent.getSkills();
-  const groups = groupSkills(skills);
+  const groups = Object.entries(SKILL_CATEGORIES).map(([id, title]) => ({
+    id,
+    title,
+    compact: id !== 'core',
+    skills: skills.filter(skill => skill.category === id),
+  })).filter(group => group.skills.length > 0);
   const hasDifferentLevels = new Set(skills.map((skill) => skill.level)).size > 1;
 
   return (

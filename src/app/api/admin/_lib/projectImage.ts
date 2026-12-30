@@ -61,6 +61,20 @@ const fingerprint = (bytes: Uint8Array): string =>
 
 const imagesDirectory = () => path.join(process.cwd(), 'public', PROJECT_IMAGES_DIR);
 
+export const saveCaseImage = async (bytes: Uint8Array, sourceName: string) => {
+  const image = await sharp(bytes)
+    .rotate()
+    .resize({ width: 2048, withoutEnlargement: true })
+    .webp({ quality: WEBP_QUALITY })
+    .toBuffer();
+  const name = `${slugify(sourceName) || 'case'}-${fingerprint(image)}.webp`;
+
+  await mkdir(imagesDirectory(), { recursive: true });
+  await writeFile(path.join(imagesDirectory(), name), image);
+
+  return name;
+};
+
 export const saveProjectImage = async (
   bytes: Uint8Array,
   sourceName: string,

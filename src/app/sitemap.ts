@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { projectsContent } from '@/entities/main/project';
+import { projectsContent } from '@/features/main/portfolio-content';
 import { SITE_URL } from '@/shared/config';
 
 export const dynamic = 'force-static';

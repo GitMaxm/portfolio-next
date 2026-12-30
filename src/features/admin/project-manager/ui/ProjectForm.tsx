@@ -1,21 +1,26 @@
 'use client'
 
-import { STACK_OPTIONS } from "@/entities/main/project"
-import { Button, FormField } from "@/shared/ui/admin"
+import { useState } from "react"
+
+import { LIBRARIES_LIST, ProjectCard, STACK_OPTIONS, TOOLS_LIST } from "@/entities/main/project"
+import { EditorForm, FormField } from "@/shared/ui/admin"
 
 import type { IProjectFormProps } from "../model/types"
 import { useProjectForm } from "../model/useProjectForm"
+import { CaseEditor } from "./CaseEditor"
+import { OptionField } from "./OptionField"
 import styles from './ProjectForm.module.scss'
 import { ProjectImageField } from "./ProjectImageField"
-import { ProjectLibrariesField } from "./ProjectLibrariesField"
 import { ProjectLinksField } from "./ProjectLinksField"
-import { ProjectToolsField } from "./ProjectToolsField"
 
 export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
   const {
+    blocks,
+    updateBlocks,
     isCreate,
     isSubmitting,
     image,
+    pendingCover,
     isImageBusy,
     imageBusyLabel,
     previewLink,
@@ -32,95 +37,107 @@ export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
     handleCancelClick,
   } = useProjectForm(project, mode)
 
-  const submitLabel = isCreate ? 'Создать' : 'Сохранить'
-  const pendingLabel = isCreate ? 'Создание…' : 'Сохранение…'
+  const [title, setTitle] = useState(project?.title ?? '')
+  const [stack, setStack] = useState(project?.stack ?? 'HTML')
+  const [description, setDescription] = useState(project?.description ?? '')
+  const [gitHub, setGitHub] = useState(project?.links.gitHub ?? '')
 
   return (
-    <form
-      className={styles.form}
-      onSubmit={handleFormSubmit}
-      onInput={markDirty}
-      aria-busy={isSubmitting}
-    >
-      {!isCreate && (
-        <FormField label="ID">
-          <span className={styles.idDisplay}>{project?.id}</span>
+    <div className={styles.layout}>
+      <EditorForm
+        recordId={project?.id}
+        isCreate={isCreate}
+        isSubmitting={isSubmitting}
+        submitDisabled={isImageBusy}
+        onSubmit={handleFormSubmit}
+        onCancel={handleCancelClick}
+        onInput={markDirty}
+      >
+        <FormField htmlFor="f-title" label="Название">
+          <input
+            id="f-title"
+            name="title"
+            type="text"
+            required
+            placeholder="Название проекта"
+            value={title}
+            onChange={event => setTitle(event.target.value)}
+          />
         </FormField>
-      )}
 
-      <FormField htmlFor="f-title" label="Название">
-        <input
-          id="f-title"
-          name="title"
-          type="text"
-          required
-          placeholder="Название проекта"
-          defaultValue={project?.title ?? ''}
+        <FormField htmlFor="f-stack" label="Стек">
+          <select
+            id="f-stack"
+            name="stack"
+            value={stack}
+            onChange={event => setStack(event.target.value)}
+          >
+            {STACK_OPTIONS.map((stack) => (
+              <option key={stack} value={stack}>{stack}</option>
+            ))}
+          </select>
+        </FormField>
+
+        <OptionField label="Инструменты" options={TOOLS_LIST} selected={selectedTools} onToggle={handleToolClick}/>
+
+        <OptionField label="Библиотеки" options={LIBRARIES_LIST} selected={selectedLibraries} onToggle={handleLibraryClick}/>
+
+        <FormField htmlFor="f-desc" label="Описание">
+          <textarea
+            id="f-desc"
+            name="description"
+            required
+            placeholder="Что это за проект и что в нём интересного"
+            value={description}
+            onChange={event => setDescription(event.target.value)}
+          />
+        </FormField>
+
+        <ProjectImageField
+          image={image}
+          pendingCover={pendingCover}
+          busyLabel={imageBusyLabel}
+          canCapture={Boolean(previewLink.trim())}
+          onSelect={handleImageSelect}
+          onCapture={handleImageCapture}
+          onRemove={handleImageRemove}
         />
-      </FormField>
 
-      <FormField htmlFor="f-stack" label="Стек">
-        <select
-          id="f-stack"
-          name="stack"
-          defaultValue={project?.stack ?? 'HTML'}
-        >
-          {STACK_OPTIONS.map((stack) => (
-            <option key={stack} value={stack}>{stack}</option>
-          ))}
-        </select>
-      </FormField>
-
-      <ProjectToolsField selectedTools={selectedTools} onToolClick={handleToolClick}/>
-
-      <ProjectLibrariesField selectedLibraries={selectedLibraries} onLibraryClick={handleLibraryClick}/>
-
-      <FormField htmlFor="f-desc" label="Описание">
-        <textarea
-          id="f-desc"
-          name="description"
-          required
-          placeholder="Что это за проект и что в нём интересного"
-          defaultValue={project?.description ?? ''}
+        <ProjectLinksField
+          gitHubLink={gitHub}
+          onGitHubLinkChange={setGitHub}
+          previewLink={previewLink}
+          onPreviewLinkChange={setPreviewLink}
         />
-      </FormField>
 
-      <ProjectImageField
-        image={image}
-        busyLabel={imageBusyLabel}
-        canCapture={Boolean(previewLink.trim())}
-        onSelect={handleImageSelect}
-        onCapture={handleImageCapture}
-        onRemove={handleImageRemove}
-      />
+        <CaseEditor blocks={blocks} onChange={updateBlocks}/>
 
-      <ProjectLinksField
-        gitHubLink={project?.links?.gitHub ?? ''}
-        previewLink={previewLink}
-        onPreviewLinkChange={setPreviewLink}
-      />
+        <label className={styles.draft}>
+          <input type="checkbox" name="draft" defaultChecked={project?.draft ?? false}/>
+          <span>
+            Черновик
+            <span className={styles.draftHint}>Проект виден только в админке и не попадает на сайт</span>
+          </span>
+        </label>
+      </EditorForm>
 
-      <label className={styles.draft}>
-        <input type="checkbox" name="draft" defaultChecked={project?.draft ?? false}/>
-        <span>
-          Черновик
-          <span className={styles.draftHint}>Проект виден только в админке и не попадает на сайт</span>
-        </span>
-      </label>
-
-      <div className={styles.actions}>
-        <Button type="submit" variant="primary" disabled={isSubmitting || isImageBusy}>
-          {isSubmitting ? pendingLabel : submitLabel}
-        </Button>
-
-        <Button
-          variant="secondary"
-          onClick={handleCancelClick}
-          disabled={isSubmitting}
-        >
-          Отмена
-        </Button>
-      </div>
-    </form>
+      <aside className={styles.preview}>
+        <h2>Предпросмотр карточки</h2>
+        <ul inert>
+          <ProjectCard
+            previewUrl={pendingCover?.url}
+            project={{
+              id: project?.id ?? 'preview',
+              title: title.trim() || 'Название проекта',
+              description: description.trim(),
+              stack,
+              tools: [...selectedTools],
+              links: { gitHub: gitHub.trim(), preview: previewLink.trim() },
+              image,
+            }}
+          />
+        </ul>
+      </aside>
+    </div>
   )
 }

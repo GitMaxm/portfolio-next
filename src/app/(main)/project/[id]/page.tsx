@@ -5,12 +5,15 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi';
 
-import { type IProject, ProjectCard, ProjectLink, projectsContent } from '@/entities/main/project';
+import { caseImages, type IProject, ProjectGrid, ProjectLink } from '@/entities/main/project';
+import { projectsContent } from '@/features/main/portfolio-content';
 import { IMAGE_PIXEL_RATIO, PROJECT_IMAGE_SIZES, PROJECT_IMAGES_DIR, PROJECT_IMAGES_URL } from '@/shared/config';
 import { BtnGitHub } from '@/shared/ui/main';
 import { ContactCta } from '@/widgets/main/contact-cta';
 
 import { pageMetadata } from '../../pageMetadata';
+import { AdminShowcase } from './AdminShowcase';
+import { CaseGallery } from './Screenshot';
 import type { IProjectPageProps } from './types';
 
 export const dynamicParams = false;
@@ -94,6 +97,7 @@ export default async function ProjectPage({ params }: IProjectPageProps) {
   const cover = project.image?.main ?? project.image?.preview;
   const tools = project.tools.filter((tool) => tool !== project.stack);
   const otherProjects = getOtherProjects(project);
+  const showAdmin = id === 'portfolio';
 
   return (
     <main id="main">
@@ -133,8 +137,9 @@ export default async function ProjectPage({ params }: IProjectPageProps) {
                 )}
               </dl>
 
-              {(project.links.preview || project.links.gitHub) && (
+              {(showAdmin || project.links.preview || project.links.gitHub) && (
                 <div className="project-page__actions">
+                  {showAdmin && <a className="btn" href="#admin-demo">Посмотреть админку</a>}
                   {project.links.preview && (
                     <a
                       className="btn"
@@ -147,7 +152,7 @@ export default async function ProjectPage({ params }: IProjectPageProps) {
                     </a>
                   )}
                   {project.links.gitHub && (
-                    <BtnGitHub gitHubLink={project.links.gitHub} primary={!project.links.preview}/>
+                    <BtnGitHub gitHubLink={project.links.gitHub} primary={!showAdmin && !project.links.preview}/>
                   )}
                 </div>
               )}
@@ -175,13 +180,23 @@ export default async function ProjectPage({ params }: IProjectPageProps) {
             )}
           </article>
 
+          {project.blocks?.map((block, index) => (
+            <section className="project-case" key={index}>
+              <h2>{block.title}</h2>
+              <div>
+                <p>{block.text}</p>
+                <CaseGallery title={block.title} images={caseImages(block)}/>
+              </div>
+            </section>
+          ))}
+
+          {showAdmin && <AdminShowcase/>}
+
           {otherProjects.length > 0 && (
             <section className="project-more" aria-labelledby="project-more-title">
               <h2 id="project-more-title" className="project-more__title">Другие проекты</h2>
 
-              <ul className="projects projects--trio">
-                {otherProjects.map((item) => <ProjectCard key={item.id} project={item}/>)}
-              </ul>
+              <ProjectGrid projects={otherProjects} trio/>
             </section>
           )}
         </div>

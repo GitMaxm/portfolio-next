@@ -12,14 +12,10 @@
   transition: border-color var(--hover), transform var(--hover);
 }
 
-.project:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-@media (hover: none) {
+@media (hover: hover) and (pointer: fine) {
   .project:hover {
-    transform: none;
+    border-color: var(--accent);
+    transform: translateY(-2px);
   }
 }
 
@@ -73,8 +69,10 @@
   transition: transform var(--hover);
 }
 
-.project:hover .project__body::before {
-  transform: scaleX(1);
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .project__body::before {
+    transform: scaleX(1);
+  }
 }
 
 .project__title {
@@ -85,8 +83,10 @@
   transition: color var(--hover);
 }
 
-.project:hover .project__title {
-  color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .project:hover .project__title {
+    color: var(--accent-ink);
+  }
 }
 
 .project__description {

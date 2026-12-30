@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 
 import { MAX_IMAGE_SIZE } from '@/shared/config';
 
-import { baseNameFromFile, isSupportedImage, saveProjectImage } from '../_lib/projectImage';
+import { baseNameFromFile, isSupportedImage, saveCaseImage, saveProjectImage } from '../_lib/projectImage';
 
 const badRequest = (message: string) =>
   Response.json({ error: message }, { status: 400 });
@@ -37,6 +37,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    if (formData.get('purpose') === 'case') {
+      return Response.json(await saveCaseImage(bytes, baseNameFromFile(file.name)));
+    }
+
     return Response.json(await saveProjectImage(bytes, baseNameFromFile(file.name)));
   } catch {
     return Response.json({ error: 'Не удалось обработать картинку' }, { status: 500 });

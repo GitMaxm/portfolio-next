@@ -13,6 +13,13 @@ export interface IProjectLinks {
   preview?: string;
 }
 
+export interface ICaseBlock {
+  title: string;
+  text: string;
+  image?: string;
+  images?: string[];
+}
+
 export interface IProject {
   id: TProjectId;
   title: string;
@@ -23,6 +30,7 @@ export interface IProject {
   links: IProjectLinks;
   draft?: boolean;
   libraries?: string[];
+  blocks?: ICaseBlock[];
 }
 
 export type TProjectDraft = Omit<IProject, 'id'>;

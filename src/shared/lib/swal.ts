@@ -40,4 +40,9 @@ export const swalError = (
   });
 };
 
+export const showWriteError = (error: unknown, fallback: string) =>
+  error instanceof Error && 'status' in error && error.status === 412
+    ? swalError('Данные уже изменены', 'Скопируйте нужные правки и обновите страницу. Изменения из другой вкладки сохранены.')
+    : swalError('Ошибка', fallback);
+
 export default Swal;

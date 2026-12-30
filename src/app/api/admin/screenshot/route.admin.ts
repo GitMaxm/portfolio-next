@@ -1,6 +1,8 @@
 import type { NextRequest } from 'next/server';
+import sharp from 'sharp';
 
-import { saveProjectImage } from '../_lib/projectImage';
+import { MAX_IMAGE_SIZE } from '@/shared/config';
+
 import { captureScreenshot } from '../_lib/screenshot';
 
 interface IScreenshotBody {
@@ -55,9 +57,13 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: reason }, { status: 502 });
   }
 
-  try {
-    return Response.json(await saveProjectImage(screenshot, nameFromUrl(target)));
-  } catch {
-    return Response.json({ error: 'Не удалось сохранить скриншот' }, { status: 500 });
-  }
+  const large = screenshot.byteLength > MAX_IMAGE_SIZE;
+  const bytes = large ? await sharp(screenshot).webp({ quality: 92 }).toBuffer() : screenshot;
+
+  return new Response(new Uint8Array(bytes), {
+    headers: {
+      'Content-Type': large ? 'image/webp' : 'image/png',
+      'X-Image-Name': encodeURIComponent(nameFromUrl(target)),
+    },
+  });
 }

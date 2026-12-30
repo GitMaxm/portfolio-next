@@ -29,9 +29,11 @@
   transition: border-color var(--hover), transform var(--hover);
 }
 
-.contact-card:has(a):hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .contact-card:has(a):hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
 }
 
 .contact-card__path {
@@ -86,10 +88,4 @@ a.contact-card__value:focus-visible {
   font-size: var(--text-xs);
   line-height: 1.5;
   color: var(--text-secondary);
-}
-
-@media (hover: none) {
-  .contact-card:has(a):hover {
-    transform: none;
-  }
 }

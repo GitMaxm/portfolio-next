@@ -1,6 +1,6 @@
 import './style.css';
 
-import { ProjectCard } from '@/entities/main/project';
+import { ProjectGrid } from '@/entities/main/project';
 
 import type { IProjectsViewProps } from '../model/types';
 import { FilterControls } from './FilterControls';
@@ -34,14 +34,7 @@ export const ProjectsView = ({ activeFilter, filters, projects, onFilterClick }:
         {projects.length} {pluralizeProjects(projects.length)}
       </h2>
 
-      <ul className="projects">
-        {projects.length
-          ? projects.map(project => (
-            <ProjectCard key={project.id} project={project} />
-          ))
-          : <li className="projects-empty">В этой категории пока нет проектов</li>
-        }
-      </ul>
+      <ProjectGrid projects={projects} emptyMessage="В этой категории пока нет проектов"/>
     </>
   );
 };

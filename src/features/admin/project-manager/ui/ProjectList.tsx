@@ -2,16 +2,20 @@
 
 import type { IProjectListProps } from "../model/types"
 import { useProjects } from "../model/useProjects"
+import { FeaturedProjects } from "./FeaturedProjects"
 import { ProjectTable } from "./ProjectTable"
 
-export const ProjectList = ({ initialProjects }: IProjectListProps) => {
+export const ProjectList = ({ initialProjects, featuredIds }: IProjectListProps) => {
   const { projects, deletingId, handleDeleteClick } = useProjects(initialProjects);
 
   return (
-    <ProjectTable
-      projects={projects}
-      deletingId={deletingId}
-      onDeleteClick={handleDeleteClick}
-    />
+    <>
+      <FeaturedProjects initialProjects={projects} featuredIds={featuredIds}/>
+      <ProjectTable
+        projects={projects}
+        deletingId={deletingId}
+        onDeleteClick={handleDeleteClick}
+      />
+    </>
   )
 }

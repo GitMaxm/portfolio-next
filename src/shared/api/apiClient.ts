@@ -29,14 +29,23 @@ const withJsonBody = (
   };
 };
 
+const versionHeaders = async (original: unknown) => {
+  const bytes = new TextEncoder().encode(JSON.stringify(original));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const hex = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+
+  return { 'If-Match': `"${hex}"` };
+};
+
 export const apiClient = {
   get: <T>(url: string, options?: TRequestOptions) => request<T>(url, options),
 
   post: <T>(url: string, data: unknown = null, options: TRequestOptions = {}) =>
     request<T>(url, withJsonBody('POST', data, options)),
 
-  put: <T>(url: string, data: unknown = null, options: TRequestOptions = {}) =>
-    request<T>(url, withJsonBody('PUT', data, options)),
+  put: async <T>(url: string, data: T, original: T) =>
+    request<T>(url, withJsonBody('PUT', data, { headers: await versionHeaders(original) })),
 
-  delete: <T>(url: string) => request<T>(url, { method: 'DELETE' }),
+  delete: async (url: string, original: unknown) =>
+    request<unknown>(url, { method: 'DELETE', headers: await versionHeaders(original) }),
 };

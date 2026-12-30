@@ -22,7 +22,7 @@ const getLinksLabel = ({ preview, gitHub }: IProjectLinks): string | null => {
   return gitHub ? 'Код на GitHub' : null;
 };
 
-export const ProjectCard = ({ project }: IProjectCardProps) => {
+export const ProjectCard = ({ project, previewUrl }: IProjectCardProps) => {
   const cover = project.image?.preview ?? project.image?.main;
   const linksLabel = getLinksLabel(project.links);
   const tools = (project.tools ?? []).filter((tool) => tool !== project.stack);
@@ -30,10 +30,10 @@ export const ProjectCard = ({ project }: IProjectCardProps) => {
   return (
     <li className="project">
       <ProjectLink href={`/project/${project.id}/`}>
-        {cover && (
+        {(cover || previewUrl) && (
           <div className="project-img-container">
             <Image
-              src={PROJECT_IMAGES_URL + cover}
+              src={previewUrl ?? PROJECT_IMAGES_URL + cover}
               alt=""
               width={PROJECT_IMAGE_SIZES.preview.width}
               height={PROJECT_IMAGE_SIZES.preview.height}

@@ -1,4 +1,4 @@
-import { projectsContent } from '@/entities/main/project';
+import { projectsContent } from '@/features/main/portfolio-content';
 import { FilteredProjectList } from '@/features/main/project-filter';
 import { SectionHead } from '@/shared/ui/main';
 

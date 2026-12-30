@@ -1,5 +1,7 @@
 import type { TProjectStack } from '../model/types';
 
+export const FEATURED_LIMIT = 3;
+
 export const TOOLS_LIST: string[] = [
   'HTML', 'CSS', 'SCSS', 'Tailwind',
   'JavaScript', 'TypeScript', 'React', 'Next.js',

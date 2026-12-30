@@ -18,9 +18,11 @@
   transition: border-color var(--hover), color var(--hover), background-color var(--hover);
 }
 
-.project-filter button:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .project-filter button:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
 }
 
 .project-filter button:focus-visible {

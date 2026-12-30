@@ -1,9 +1,15 @@
-import type { IProject, IProjectImage, TProjectId } from '@/entities/main/project';
+import type { ICaseBlock, IProject, IProjectImage, TProjectId } from '@/entities/main/project';
+
+export interface IEditableBlock extends Pick<ICaseBlock, 'title' | 'text'> {
+  key: string;
+  attachments: (string | File)[];
+}
 
 export type TProjectFormMode = 'create' | 'edit';
 
 export interface IProjectListProps {
   initialProjects: IProject[];
+  featuredIds: TProjectId[];
 }
 
 export interface IProjectTableProps {
@@ -22,25 +28,17 @@ export type TImageTask = 'upload' | 'capture';
 
 export interface IImageUploadProps {
   fileName?: string;
+  previewUrl?: string;
 
   busyLabel?: string;
   onSelect: (file: File) => void;
   onRemove: () => void;
 }
 
-export interface IProjectToolsFieldProps {
-  selectedTools: Set<string>;
-  onToolClick: (tool: string) => void;
-}
-
-export interface IProjectLibrariesFieldProps {
-  selectedLibraries: Set<string>;
-  onLibraryClick: (library: string) => void;
-}
-
 export interface IProjectImageFieldProps {
-  image: IProjectImage;
   canCapture: boolean;
+  image: IProjectImage;
+  pendingCover: { file: File; url: string } | null;
   busyLabel?: string;
   onSelect: (file: File) => void;
   onCapture: () => void;
@@ -50,5 +48,6 @@ export interface IProjectImageFieldProps {
 export interface IProjectLinksFieldProps {
   gitHubLink: string;
   previewLink: string;
+  onGitHubLinkChange: (value: string) => void;
   onPreviewLinkChange: (value: string) => void;
 }

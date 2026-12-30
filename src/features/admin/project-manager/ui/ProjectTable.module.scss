@@ -1,79 +1,5 @@
 @use "@/shared/styles/variablesAdmin" as *;
 
-.card {
-  border: $border;
-  border-radius: $radius-lg;
-  background-color: $color-bg;
-  box-shadow: $shadow-sm;
-  overflow: hidden;
-}
-
-// Скроллится сама таблица, а не страница целиком.
-.scroll {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  line-height: 1.5;
-
-  th {
-    padding: 11px 16px;
-    background-color: $color-bg-secondary;
-    border-bottom: $border;
-    font-family: $font-mono;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: $color-hint;
-    text-align: left;
-    white-space: nowrap;
-  }
-
-  td {
-    padding: 13px 16px;
-    border-bottom: $border;
-    color: $color-muted;
-    vertical-align: top;
-  }
-
-  tbody tr:last-child td {
-    border-bottom: none;
-  }
-
-  tbody tr:hover td {
-    background-color: #fafafb;
-  }
-}
-
-// Колонка действий не должна теряться при горизонтальном скролле.
-.table {
-  th:last-child,
-  td:last-child {
-    position: sticky;
-    right: 0;
-    z-index: 1;
-    background-color: $color-bg;
-    border-left: $border;
-  }
-
-  th:last-child {
-    background-color: $color-bg-secondary;
-  }
-
-  tbody tr:hover td:last-child {
-    background-color: #fafafb;
-  }
-}
-
-.rowBusy {
-  opacity: 0.5;
-}
-
-// ─── Ячейки ───────────────────────────────────────────────────
 .mono {
   font-family: $font-mono;
   font-size: 12px;
@@ -122,41 +48,12 @@
     color: $color-accent;
     white-space: nowrap;
 
-    &:hover {
-      text-decoration: underline;
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
-}
-
-.rowActions {
-  display: flex;
-  gap: 6px;
-}
-
-// ─── Пусто ────────────────────────────────────────────────────
-.empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding: 56px 24px;
-  border: $border-dashed;
-  border-radius: $radius-lg;
-  background-color: $color-bg;
-  text-align: center;
-}
-
-.emptyTitle {
-  font-family: $font-mono;
-  font-size: 15px;
-  font-weight: 600;
-  color: $color-text;
-}
-
-.emptyText {
-  font-size: 14px;
-  color: $color-muted;
-  margin-bottom: 8px;
 }
 
 .draftBadge {

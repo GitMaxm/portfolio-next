@@ -1,0 +1,125 @@
+@use "@/shared/styles/variablesAdmin" as *;
+
+.editor {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 20px 0;
+  border-block: $border;
+
+  h2 { font: 600 15px $font-mono; }
+  p { color: $color-muted; font-size: 13px; line-height: 1.5; }
+  summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary svg {
+    flex-shrink: 0;
+    color: $color-accent;
+    font-size: 18px;
+    transition: transform 360ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  details[open] > summary svg { transform: rotate(90deg); }
+
+  @supports (interpolate-size: allow-keywords) {
+    details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 420ms cubic-bezier(.25, .75, .2, 1), opacity 240ms,
+        content-visibility 420ms allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary svg, details::details-content { transition: none; }
+  }
+}
+
+.row {
+  position: relative;
+  min-width: 0;
+  border: $border;
+  border-radius: $radius-md;
+  background: $color-canvas;
+
+  > details > summary {
+    padding: 14px 120px 14px 14px;
+    line-height: 20px;
+  }
+}
+
+.controls {
+  display: flex;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  button { width: 34px; height: 32px; padding: 0; font-size: 16px; }
+  button:last-child { color: $color-danger; }
+}
+
+.fields {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border-top: $border;
+  background: $color-bg;
+  border-radius: 0 0 $radius-md $radius-md;
+
+  label { font-size: 13px; font-weight: 600; }
+  input, textarea { margin-top: 6px; font-weight: 400; }
+  summary { font-size: 13px; color: $color-muted; }
+  details[open] summary { margin-bottom: 10px; }
+}
+
+.attachments {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+}
+
+.thumbnail {
+  border: $border;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  img { width: 100%; height: 94px; object-fit: contain; background: $color-canvas; }
+  div { display: flex; justify-content: space-evenly; }
+  button { font-size: 16px; }
+  button:last-child { color: $color-danger; }
+}
+
+.upload {
+  position: relative;
+  grid-column: 1 / -1;
+  padding: 18px 10px;
+  text-align: center;
+  border: $border-dashed;
+  border-radius: $radius-md;
+  color: $color-accent-text;
+  cursor: pointer;
+
+  &:focus-within { border-color: $color-accent; }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover { border-color: $color-accent; }
+  }
+  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+}

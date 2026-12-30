@@ -14,9 +14,11 @@
   transition: border-color var(--hover), color var(--hover);
 }
 
-.copy-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .copy-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
 }
 
 .copy-btn:focus-visible {

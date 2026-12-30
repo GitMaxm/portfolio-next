@@ -40,8 +40,10 @@
   background-color: $color-text;
   color: $color-bg;
 
-  &:hover:not(:disabled) {
-    background-color: #2e2e32;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: #2e2e32;
+    }
   }
 
   &:disabled {
@@ -55,9 +57,11 @@
   color: $color-text;
   box-shadow: $shadow-sm;
 
-  &:hover:not(:disabled) {
-    border-color: $color-line-strong;
-    background-color: $color-bg-secondary;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      border-color: $color-line-strong;
+      background-color: $color-bg-secondary;
+    }
   }
 }
 
@@ -65,9 +69,11 @@
   background-color: transparent;
   color: $color-muted;
 
-  &:hover:not(:disabled) {
-    background-color: $color-bg-secondary;
-    color: $color-text;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: $color-bg-secondary;
+      color: $color-text;
+    }
   }
 }
 
@@ -75,7 +81,9 @@
   background-color: transparent;
   color: $color-danger;
 
-  &:hover:not(:disabled) {
-    background-color: $color-danger-bg;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background-color: $color-danger-bg;
+    }
   }
 }

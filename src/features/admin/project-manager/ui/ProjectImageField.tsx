@@ -9,6 +9,7 @@ const { main, preview } = PROJECT_IMAGE_SIZES
 
 export const ProjectImageField = ({
   image,
+  pendingCover,
   busyLabel,
   canCapture,
   onSelect,
@@ -20,7 +21,8 @@ export const ProjectImageField = ({
     <FormField label="Обложка">
       <div className={styles.imageRow}>
         <ImageUpload
-          fileName={image.preview ?? image.main}
+          fileName={pendingCover?.file.name ?? image.preview ?? image.main}
+          previewUrl={pendingCover?.url}
           busyLabel={busyLabel}
           onSelect={onSelect}
           onRemove={onRemove}
@@ -28,10 +30,12 @@ export const ProjectImageField = ({
 
         <div className={styles.imageAside}>
           <p className={styles.imageNote}>
-            Хватит одной картинки любого размера: сервер обрежет её до 4 : 3
-            и сохранит для списка ({preview.width} × {preview.height}) и для страницы
+            При сохранении проекта сервер обрежет обложку до 4 : 3
+            и подготовит две версии для списка ({preview.width} × {preview.height}) и для страницы
             проекта ({main.width} × {main.height}).
           </p>
+
+          {pendingCover && <p className={styles.imageNote}>Новая обложка пока не сохранена.</p>}
 
           <Button
             size="sm"

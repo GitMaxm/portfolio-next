@@ -10,6 +10,7 @@ import styles from './ImageUpload.module.scss'
 
 export const ImageUpload = ({
   fileName,
+  previewUrl,
   busyLabel,
   onSelect,
   onRemove,
@@ -56,7 +57,7 @@ export const ImageUpload = ({
         onDrop={handleDrop}
       >
         {fileName && !isBusy
-          ? <img className={styles.preview} src={PROJECT_IMAGES_URL + fileName} alt=""/>
+          ? <img className={styles.preview} src={previewUrl ?? PROJECT_IMAGES_URL + fileName} alt=""/>
           : (
             <span className={styles.placeholder}>
               {busyLabel ?? 'Перетащите файл или нажмите'}

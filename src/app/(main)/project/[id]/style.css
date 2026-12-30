@@ -13,12 +13,16 @@
   transition: transform var(--hover);
 }
 
-.project-page__back:hover {
-  color: var(--text-color);
+@media (hover: hover) and (pointer: fine) {
+  .project-page__back:hover {
+    color: var(--text-color);
+  }
 }
 
-.project-page__back:hover svg {
-  transform: translateX(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .project-page__back:hover svg {
+    transform: translateX(-3px);
+  }
 }
 
 .project-page__back:focus-visible {
@@ -185,3 +189,42 @@
   letter-spacing: -0.01em;
 }
 
+
+.project-case {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--block-gap);
+  margin-top: var(--block-gap);
+  padding-top: var(--block-gap);
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.project-case:first-of-type {
+  margin-top: var(--section-gap);
+}
+
+.project-case h2 {
+  font-size: var(--text-lg);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.project-case p {
+  white-space: pre-line;
+  font-size: var(--text-md);
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.project-case figure {
+  margin-top: 24px;
+}
+
+@media (max-width: 760px) {
+  .project-case {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

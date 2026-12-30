@@ -1,4 +1,10 @@
-import type { TSkillLevel } from '../model/types';
+import type { TSkillCategory, TSkillLevel } from '../model/types';
+
+export const SKILL_CATEGORIES: Record<TSkillCategory, string> = {
+  core: 'Основа',
+  markup: 'Вёрстка',
+  tools: 'Библиотеки и инструменты',
+};
 
 export const SKILL_LEVELS: TSkillLevel[] = ['уверенный', 'практический', 'базовый'];
 

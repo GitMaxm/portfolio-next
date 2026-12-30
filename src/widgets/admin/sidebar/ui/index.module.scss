@@ -59,9 +59,11 @@
   color: $color-rail-muted;
   transition: $transition-hover;
 
-  &:hover {
-    color: $color-rail-text;
-    background-color: rgba(#fff, 0.05);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $color-rail-text;
+      background-color: rgba(#fff, 0.05);
+    }
   }
 
   &:focus-visible {
@@ -101,8 +103,10 @@
     content: ' ↗';
   }
 
-  &:hover {
-    color: $color-rail-text;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $color-rail-text;
+    }
   }
 }
 

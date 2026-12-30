@@ -1,6 +1,6 @@
 import content from '@content/portfolio.json';
 
-import type { ISkill } from '../model/types';
+import type { ISkill } from '@/entities/main/skill';
 
 const skills = content.skills as ISkill[];
 

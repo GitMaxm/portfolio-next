@@ -3,10 +3,13 @@ export type TSkillId = string | number;
 
 export type TSkillLevel = 'уверенный' | 'практический' | 'базовый';
 
+export type TSkillCategory = 'core' | 'markup' | 'tools';
+
 export interface ISkill {
   id: TSkillId;
   name: string;
   description: string;
+  category: TSkillCategory;
   level: TSkillLevel;
   /** Строка d одиночного <path> в сетке 24×24 (формат Simple Icons). */
   iconPath: string;

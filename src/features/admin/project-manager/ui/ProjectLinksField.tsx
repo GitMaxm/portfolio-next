@@ -6,7 +6,7 @@ import styles from './ProjectLinksField.module.scss'
 const URL_PATTERN = 'https?://.+'
 const URL_TITLE = 'Адрес, начинающийся с http:// или https://'
 
-export const ProjectLinksField = ({ gitHubLink, previewLink, onPreviewLinkChange }: IProjectLinksFieldProps) => {
+export const ProjectLinksField = ({ gitHubLink, onGitHubLinkChange, previewLink, onPreviewLinkChange }: IProjectLinksFieldProps) => {
 
   return (
     <FormField label="Ссылки">
@@ -19,7 +19,8 @@ export const ProjectLinksField = ({ gitHubLink, previewLink, onPreviewLinkChange
             pattern={URL_PATTERN}
             title={URL_TITLE}
             placeholder="https://github.com/…"
-            defaultValue={gitHubLink}
+            value={gitHubLink}
+            onChange={event => onGitHubLinkChange(event.target.value)}
           />
         </label>
 

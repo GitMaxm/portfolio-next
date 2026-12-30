@@ -1,6 +1,9 @@
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+
 import type { NextRequest } from 'next/server';
 
-import { projectsApi } from '@/entities/main/project';
+import { caseImages, type IProject } from '@/entities/main/project';
 
 import { isGeneratedImageName, removeProjectImages } from '../../_lib/projectImage';
 
@@ -26,9 +29,12 @@ export async function POST(request: NextRequest) {
   let used: Set<string>;
 
   try {
-    const projects = await projectsApi.getProjects();
+    const file = await readFile(path.join(process.cwd(), 'content', 'portfolio.json'), 'utf8');
+    const { projects }: { projects: IProject[] } = JSON.parse(file);
 
-    used = new Set(projects.flatMap(({ image }) => [image?.main, image?.preview]).filter(Boolean) as string[]);
+    used = new Set(projects.flatMap(({ image, blocks }) => [
+      image?.main, image?.preview, ...(blocks ?? []).flatMap(caseImages),
+    ]).filter(Boolean) as string[]);
   } catch {
     return Response.json({ error: 'Не удалось получить список проектов' }, { status: 502 });
   }

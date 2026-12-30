@@ -1,7 +1,9 @@
 import { useRouter } from 'next/navigation'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, useEffect, useRef, useState } from 'react'
 
 import {
+  caseImages,
+  type ICaseBlock,
   type IProject,
   type IProjectImage,
   projectsApi,
@@ -11,17 +13,28 @@ import {
   captureProjectImage,
   cleanupProjectImages,
   type IProjectImageNames,
+  uploadCaseImage,
   uploadProjectImage,
 } from '@/shared/api'
 import { ACCEPTED_IMAGE_TYPES, MAX_IMAGE_SIZE } from '@/shared/config'
-import { getFormString, swalConfirm, swalError, swalSuccess } from '@/shared/lib'
+import { getFormString, showWriteError, swalConfirm, swalError, swalSuccess } from '@/shared/lib'
 import { UNSAVED_CHANGES_MESSAGE, useUnsavedChangesGuard } from '@/shared/lib/hooks'
 
-import type { TImageTask, TProjectFormMode } from './types'
+import type { IEditableBlock, TImageTask, TProjectFormMode } from './types'
 
 const IMAGE_BUSY_LABELS: Record<TImageTask, string> = {
-  upload: 'Загрузка…',
+  upload: 'Подготовка…',
   capture: 'Снимаю скриншот…',
+}
+
+const toggleOption = (previous: Set<string>, option: string) => {
+  const next = new Set(previous)
+
+  if (!next.delete(option)) {
+    next.add(option)
+  }
+
+  return next
 }
 
 export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edit') => {
@@ -30,12 +43,34 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
     new Set(project?.libraries ?? []),
   )
   const [image, setImage] = useState<IProjectImage>(project?.image ?? {})
+  const [blocks, setBlocks] = useState<IEditableBlock[]>(() =>
+    (project?.blocks ?? []).map((block, index) => ({
+      title: block.title, text: block.text, key: String(index), attachments: caseImages(block),
+    })),
+  )
+  const active = useRef(false)
+  const [pendingCover, setPendingCover] = useState<{ file: File; url: string } | null>(null)
   const [imageTask, setImageTask] = useState<TImageTask | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isDirty, setIsDirty] = useState(false)
 
   const [previewLink, setPreviewLink] = useState(project?.links?.preview ?? '')
 
+  useEffect(() => {
+    active.current = true
+
+    return () => {
+      active.current = false
+    }
+  }, [])
+
+  useEffect(() => () => {
+    if (pendingCover) {
+      URL.revokeObjectURL(pendingCover.url)
+    }
+  }, [pendingCover])
+
+  const [original] = useState(project)
   const router = useRouter()
 
   const isCreate = mode === 'create'
@@ -47,31 +82,17 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
 
   const handleToolClick = (tool: string) => {
     markDirty()
-    setSelectedTools((prev) => {
-      const updatedTools = new Set(prev)
-
-      updatedTools.has(tool) ? updatedTools.delete(tool) : updatedTools.add(tool)
-
-      return updatedTools
-    })
+    setSelectedTools(previous => toggleOption(previous, tool))
   }
 
   const handleLibraryClick = (library: string) => {
     markDirty()
-    setSelectedLibraries((prev) => {
-      const updatedLibraries = new Set(prev)
-
-      updatedLibraries.has(library)
-        ? updatedLibraries.delete(library)
-        : updatedLibraries.add(library)
-
-      return updatedLibraries
-    })
+    setSelectedLibraries(previous => toggleOption(previous, library))
   }
 
   const runImageTask = async (
     task: TImageTask,
-    load: () => Promise<IProjectImageNames>,
+    load: () => Promise<File>,
     failureTitle: string,
   ) => {
     if (isImageBusy) {
@@ -81,9 +102,26 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
     setImageTask(task)
 
     try {
-      setImage(await load())
+      const file = await load()
+
+      if (file.size > MAX_IMAGE_SIZE) {
+        throw new Error(`Максимум ${MAX_IMAGE_SIZE / 1024 / 1024} МБ`)
+      }
+
+      const bitmap = await createImageBitmap(file)
+      bitmap.close()
+
+      if (!active.current) {
+        return
+      }
+
+      setPendingCover({ file, url: URL.createObjectURL(file) })
       markDirty()
     } catch (error) {
+      if (!active.current) {
+        return
+      }
+
       const reason = error instanceof Error ? error.message : 'Попробуйте ещё раз'
 
       await swalError(failureTitle, reason)
@@ -100,13 +138,7 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
       return
     }
 
-    if (file.size > MAX_IMAGE_SIZE) {
-      await swalError('Файл слишком большой', `Максимум ${MAX_IMAGE_SIZE / 1024 / 1024} МБ`)
-
-      return
-    }
-
-    await runImageTask('upload', () => uploadProjectImage(file), 'Не удалось загрузить')
+    await runImageTask('upload', async () => file, 'Не удалось загрузить')
   }
 
   const handleImageCapture = async () => {
@@ -122,6 +154,7 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
   }
 
   const handleImageRemove = () => {
+    setPendingCover(null)
     setImage({})
     markDirty()
   }
@@ -143,22 +176,55 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
       return;
     }
 
-    if (!image.main && !image.preview) {
+    if (!pendingCover && !image.main && !image.preview) {
       await swalError('Нет обложки', 'Перетащите картинку или снимите скриншот сайта');
 
       return;
     }
 
+    const incomplete = blocks.findIndex(block => !block.title.trim() || !block.text.trim());
+    if (incomplete !== -1) {
+      await swalError(`Блок ${incomplete + 1}`, 'Заполните заголовок и текст или удалите блок');
+
+      return;
+    }
+
     setIsSubmitting(true);
+    const newImages: string[] = [];
+    let uploaded: IProjectImageNames | undefined;
 
     try {
+      if (pendingCover) {
+        uploaded = await uploadProjectImage(pendingCover.file);
+      }
+
+      const savedBlocks: ICaseBlock[] = [];
+      for (const block of blocks) {
+        const images: string[] = [];
+        for (const attachment of block.attachments) {
+          if (typeof attachment === 'string') {
+            images.push(attachment);
+          } else {
+            const name = await uploadCaseImage(attachment);
+            newImages.push(name);
+            images.push(name);
+          }
+        }
+        savedBlocks.push({
+          title: block.title.trim(),
+          text: block.text.trim(),
+          ...(images.length ? { images } : {}),
+        });
+      }
+
       const projectData: TProjectDraft = {
+        ...(savedBlocks.length ? { blocks: savedBlocks } : {}),
         title,
         stack: getFormString(data, 'stack'),
         description,
         tools: [...selectedTools],
         ...(selectedLibraries.size > 0 ? { libraries: [...selectedLibraries] } : {}),
-        image,
+        image: uploaded ?? image,
         links: {
           gitHub: getFormString(data, 'github').trim(),
           preview: previewLink.trim(),
@@ -169,19 +235,24 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
       if (isCreate) {
         await projectsApi.addProject(projectData);
         await swalSuccess('Создано!', 'Проект успешно создан');
-      } else if (project) {
-        await projectsApi.updateProject({ ...projectData, id: project.id });
+      } else if (original) {
+        await projectsApi.updateProject({ ...projectData, id: original.id }, original);
         await cleanupProjectImages(
-          [project.image?.main, project.image?.preview]
-            .filter((name) => name !== image.main && name !== image.preview),
+          [original.image?.main, original.image?.preview, ...(original.blocks ?? []).flatMap(caseImages)]
+            .filter((name) => name !== projectData.image.main && name !== projectData.image.preview),
         );
         await swalSuccess('Сохранено!', 'Изменения сохранены');
       }
 
       router.push('/admin/projects/');
-    } catch {
+    } catch (error) {
+      if (uploaded) {
+        newImages.push(uploaded.main, uploaded.preview);
+      }
+
+      await cleanupProjectImages(newImages);
       setIsSubmitting(false);
-      await swalError('Ошибка', 'Не удалось сохранить проект');
+      await showWriteError(error, 'Не удалось сохранить проект');
     }
   }
 
@@ -198,9 +269,15 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
   }
 
   return {
+    blocks,
+    updateBlocks: (next: IEditableBlock[]) => {
+      markDirty()
+      setBlocks(next)
+    },
     isCreate,
     isSubmitting,
     image,
+    pendingCover,
     isImageBusy,
     imageBusyLabel: imageTask ? IMAGE_BUSY_LABELS[imageTask] : undefined,
     previewLink,

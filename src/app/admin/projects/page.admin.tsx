@@ -13,9 +13,9 @@ export const metadata: Metadata = { title: 'Проекты' };
  * notFound() на соседних страницах вернёт 200 вместо 404.
  */
 async function ProjectsData() {
-  const projects = await projectsApi.getProjects();
+  const [projects, homepage] = await Promise.all([projectsApi.getProjects(), projectsApi.getHomepage()]);
 
-  return <ProjectList initialProjects={projects}/>;
+  return <ProjectList initialProjects={projects} featuredIds={homepage.projectIds}/>;
 }
 
 export default function AdminProjectsPage() {

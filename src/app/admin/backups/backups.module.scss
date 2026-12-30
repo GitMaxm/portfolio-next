@@ -1,0 +1,35 @@
+@use "@/shared/styles/variablesAdmin" as *;
+
+.list {
+  display: grid;
+  gap: 12px;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 22px;
+    background: $color-bg;
+    border: $border;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-sm;
+    overflow-wrap: anywhere;
+  }
+
+  time {
+    font: 12px $font-mono;
+    color: $color-accent-text;
+  }
+
+  h2 {
+    margin: 6px 0;
+    font-size: 16px;
+  }
+
+  p {
+    color: $color-muted;
+    font-size: 14px;
+  }
+}

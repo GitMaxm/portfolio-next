@@ -10,6 +10,9 @@
 !.yarn/releases
 !.yarn/versions
 
+# local admin history
+/.portfolio-backups/
+
 # testing
 /coverage
 

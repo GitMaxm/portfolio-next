@@ -6,10 +6,11 @@ import {
   parseIconInput,
   SKILL_ICON_VIEW_BOX,
   skillsApi,
+  type TSkillCategory,
   type TSkillDraft,
   type TSkillLevel,
 } from '@/entities/main/skill'
-import { getFormString, swalConfirm, swalError, swalSuccess } from '@/shared/lib'
+import { getFormString, showWriteError, swalConfirm, swalError, swalSuccess } from '@/shared/lib'
 import { UNSAVED_CHANGES_MESSAGE, useUnsavedChangesGuard } from '@/shared/lib/hooks'
 
 import type { TSkillFormMode } from './types'
@@ -23,6 +24,7 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isDirty, setIsDirty] = useState(false)
 
+  const [original] = useState(skill)
   const router = useRouter()
 
   const isCreate = mode === 'create'
@@ -67,6 +69,7 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
       const skillData: TSkillDraft = {
         name,
         description,
+        category: getFormString(data, 'category') as TSkillCategory,
         level: getFormString(data, 'level') as TSkillLevel,
         iconPath,
         iconColor,
@@ -76,15 +79,15 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
       if (isCreate) {
         await skillsApi.addSkill(skillData);
         await swalSuccess('Создано!', 'Навык успешно создан');
-      } else if (skill) {
-        await skillsApi.updateSkill({ ...skillData, id: skill.id });
+      } else if (original) {
+        await skillsApi.updateSkill({ ...skillData, id: original.id }, original);
         await swalSuccess('Сохранено!', 'Изменения сохранены');
       }
 
       router.push('/admin/skills/');
-    } catch {
+    } catch (error) {
       setIsSubmitting(false);
-      await swalError('Ошибка', 'Не удалось сохранить навык');
+      await showWriteError(error, 'Не удалось сохранить навык');
     }
   }
 

@@ -41,8 +41,10 @@
   color: var(--accent-ink-on-white);
 }
 
-.contact-cta .contact-cta__primary:hover {
-  background-color: color-mix(in srgb, var(--text-white) 88%, var(--accent));
+@media (hover: hover) and (pointer: fine) {
+  .contact-cta .contact-cta__primary:hover {
+    background-color: color-mix(in srgb, var(--text-white) 88%, var(--accent));
+  }
 }
 
 .contact-cta .contact-cta__primary:focus-visible,
@@ -56,8 +58,10 @@
   text-decoration-color: rgba(255, 255, 255, 0.45);
 }
 
-.contact-cta a.link:hover {
-  text-decoration-color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .contact-cta a.link:hover {
+    text-decoration-color: var(--text-white);
+  }
 }
 
 .contact-cta__email {
@@ -81,9 +85,11 @@
   color: var(--text-white);
 }
 
-.contact-cta .copy-btn:hover {
-  border-color: var(--text-white);
-  color: var(--text-white);
+@media (hover: hover) and (pointer: fine) {
+  .contact-cta .copy-btn:hover {
+    border-color: var(--text-white);
+    color: var(--text-white);
+  }
 }
 
 @media (max-width: 720px) {

@@ -15,7 +15,7 @@ const collectUsedNames = async () => {
   const used = new Set()
 
   for (const project of projects) {
-    for (const name of Object.values(project.image ?? {})) {
+    for (const name of [...Object.values(project.image ?? {}), ...(project.blocks ?? []).flatMap(block => [block.image, ...(block.images ?? [])])]) {
       if (name) {
         used.add(name)
       }

@@ -5,6 +5,8 @@ export type {
   TButtonSize,
   TButtonVariant,
 } from './Button/types'
+export { DataTable, EmptyTable, TableActions } from './DataTable'
+export { EditorForm } from './EditorForm'
 export { FormField } from './FormField'
 export type { IFormFieldProps } from './FormField/types'
 export { PageHeader } from './PageHeader'

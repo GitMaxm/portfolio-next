@@ -1,0 +1,79 @@
+'use client';
+
+import { type ReactNode, useRef, useState } from 'react';
+import { FiMaximize2, FiX } from 'react-icons/fi';
+
+import { PROJECT_IMAGES_URL } from '@/shared/config';
+
+import styles from './AdminShowcase.module.css';
+
+interface IScreenshotProps {
+  title: string;
+  children: ReactNode;
+  id?: string;
+}
+
+export const Screenshot = ({ title, children, id }: IScreenshotProps) => {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  return (
+    <>
+      <figure id={id} className={styles.frame} aria-live="polite">
+        <button type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
+          {children}
+          <span><FiMaximize2 aria-hidden/>Увеличить скриншот</span>
+        </button>
+      </figure>
+      <dialog className={styles.viewer} ref={dialog} aria-label={title}
+        onClick={event => {
+          if (event.target === event.currentTarget) {
+            dialog.current?.close();
+          }
+        }}
+      >
+        <header>
+          {title}
+          <button type="button" aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+            <FiX aria-hidden/>
+          </button>
+        </header>
+        <div key={title} tabIndex={0} role="region" aria-label="Увеличенный скриншот">
+          {children}
+        </div>
+      </dialog>
+    </>
+  );
+};
+
+interface ICaseGalleryProps {
+  title: string;
+  images: string[];
+}
+
+export const CaseGallery = ({ title, images }: ICaseGalleryProps) => {
+  const [index, setIndex] = useState(0);
+
+  if (!images.length) {
+    return null;
+  }
+
+  const label = images.length > 1 ? `${title}, ${index + 1} из ${images.length}` : title;
+
+  return (
+    <>
+      <Screenshot title={label}>
+        <img src={PROJECT_IMAGES_URL + images[index]} alt={label} loading="lazy"/>
+      </Screenshot>
+      {images.length > 1 && (
+        <div className={styles.thumbs} role="group" aria-label={`Скриншоты. ${title}`}>
+          {images.map((image, i) => (
+            <button type="button" key={i} aria-pressed={index === i}
+              aria-label={`Скриншот ${i + 1} из ${images.length}`} onClick={() => setIndex(i)}>
+              <img src={PROJECT_IMAGES_URL + image} alt="" loading="lazy"/>
+            </button>
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
