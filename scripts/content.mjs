@@ -36,9 +36,10 @@ export function inspectContent(data) {
         error('неверный или повторяющийся id')
       }
       seen.add(id)
-      const required = key === 'skills'
-        ? ['name', 'description', 'iconPath', 'iconColor']
-        : ['title', 'stack', 'description']
+      const required =
+        key === 'skills'
+          ? ['name', 'description', 'iconPath', 'iconColor']
+          : ['title', 'stack', 'description']
       for (const field of required) {
         if (!text(item?.[field])) {
           error(`заполните ${field}`)
@@ -106,8 +107,12 @@ export function inspectContent(data) {
   }
 
   const ids = data?.homepage?.projectIds
-  if (!Array.isArray(ids) || ids.length > 3 || new Set(ids.map(String)).size !== ids.length ||
-      ids.some(id => !validId(id) || !published.has(String(id)))) {
+  if (
+    !Array.isArray(ids) ||
+    ids.length > 3 ||
+    new Set(ids.map(String)).size !== ids.length ||
+    ids.some(id => !validId(id) || !published.has(String(id)))
+  ) {
     errors.push('homepage.projectIds: выберите до трёх опубликованных проектов без повторов')
   }
 

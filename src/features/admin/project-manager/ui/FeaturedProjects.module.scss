@@ -1,4 +1,4 @@
-@use "@/shared/styles/variablesAdmin" as *;
+@use '@/shared/styles/variablesAdmin' as *;
 
 .panel {
   margin-bottom: 28px;
@@ -15,7 +15,9 @@
   }
 }
 
-.heading, .actions, .row {
+.heading,
+.actions,
+.row {
   display: flex;
   align-items: center;
   gap: 10px;

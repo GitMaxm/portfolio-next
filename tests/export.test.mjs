@@ -18,13 +18,27 @@ test('Сборка исключает черновики и сохраняет �
 
   const common = { title: 'Тест', stack: 'React', description: 'Текст', tools: [], links: {} }
   const projects = [
-    { ...common, id: 'public', image: { main: 'cover.webp' }, blocks: [{ title: 'Кейс', text: 'Текст', images: ['shared.webp'] }] },
-    { ...common, id: 'hidden', draft: true, image: { main: 'draft.webp', preview: 'shared.webp' }, blocks: [
-      { title: 'Кейс', text: 'Снимки', images: ['gallery.webp'] },
-      { title: 'Кейс', text: 'Снимок', image: 'old.webp' },
-    ] },
+    {
+      ...common,
+      id: 'public',
+      image: { main: 'cover.webp' },
+      blocks: [{ title: 'Кейс', text: 'Текст', images: ['shared.webp'] }],
+    },
+    {
+      ...common,
+      id: 'hidden',
+      draft: true,
+      image: { main: 'draft.webp', preview: 'shared.webp' },
+      blocks: [
+        { title: 'Кейс', text: 'Снимки', images: ['gallery.webp'] },
+        { title: 'Кейс', text: 'Снимок', image: 'old.webp' },
+      ],
+    },
   ]
-  await writeFile(path.join(cwd, 'content/portfolio.json'), JSON.stringify({ projects, skills: [], homepage: { projectIds: [] } }))
+  await writeFile(
+    path.join(cwd, 'content/portfolio.json'),
+    JSON.stringify({ projects, skills: [], homepage: { projectIds: [] } }),
+  )
   await promisify(execFile)(process.execPath, [path.resolve('scripts/filter-export.mjs')], { cwd })
   assert.deepEqual((await readdir(output)).sort(), ['cover.webp', 'shared.webp'])
 })

@@ -1,6 +1,6 @@
-import type { IProject } from '../model/types';
+import type { IProject } from '../model/types'
 
 export interface IProjectCardProps {
-  project: IProject;
-  previewUrl?: string;
+  project: IProject
+  previewUrl?: string
 }

@@ -8,7 +8,9 @@
   border: 1px solid var(--border);
   background-color: var(--card-bg);
   color: var(--text-color);
-  transition: border-color var(--hover), color var(--hover);
+  transition:
+    border-color var(--hover),
+    color var(--hover);
 }
 
 @media (hover: hover) and (pointer: fine) {

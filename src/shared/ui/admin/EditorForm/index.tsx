@@ -16,13 +16,26 @@ interface IEditorFormProps {
 }
 
 export const EditorForm = ({
-  isCreate, isSubmitting, children, onSubmit, onCancel, onInput, recordId, submitDisabled,
+  isCreate,
+  isSubmitting,
+  children,
+  onSubmit,
+  onCancel,
+  onInput,
+  recordId,
+  submitDisabled,
 }: IEditorFormProps) => {
   const submitLabel = isCreate ? 'Создать' : 'Сохранить'
   const pendingLabel = isCreate ? 'Создание…' : 'Сохранение…'
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} onInput={onInput} aria-busy={isSubmitting} inert={isSubmitting}>
+    <form
+      className={styles.form}
+      onSubmit={onSubmit}
+      onInput={onInput}
+      aria-busy={isSubmitting}
+      inert={isSubmitting}
+    >
       {!isCreate && (
         <FormField label="ID">
           <span className={styles.idDisplay}>{recordId}</span>
@@ -35,7 +48,9 @@ export const EditorForm = ({
         <Button type="submit" disabled={isSubmitting || submitDisabled}>
           {isSubmitting ? pendingLabel : submitLabel}
         </Button>
-        <Button variant="secondary" onClick={onCancel} disabled={isSubmitting}>Отмена</Button>
+        <Button variant="secondary" onClick={onCancel} disabled={isSubmitting}>
+          Отмена
+        </Button>
       </div>
     </form>
   )

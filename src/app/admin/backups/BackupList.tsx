@@ -11,7 +11,11 @@ import { Button, StatusPanel } from '@/shared/ui/admin'
 import styles from './backups.module.scss'
 import type { IBackupListProps } from './types'
 
-const date = new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'Europe/Moscow' })
+const date = new Intl.DateTimeFormat('ru-RU', {
+  dateStyle: 'medium',
+  timeStyle: 'medium',
+  timeZone: 'Europe/Moscow',
+})
 
 export const BackupList = ({ entries, version }: IBackupListProps) => {
   const router = useRouter()
@@ -41,7 +45,9 @@ export const BackupList = ({ entries, version }: IBackupListProps) => {
   }
 
   if (!entries.length) {
-    return <StatusPanel title="Копий пока нет" description="Первая появится при сохранении изменений в админке."/>
+    return (
+      <StatusPanel title="Копий пока нет" description="Первая появится при сохранении изменений в админке." />
+    )
   }
 
   return (
@@ -51,10 +57,16 @@ export const BackupList = ({ entries, version }: IBackupListProps) => {
           <div>
             <time dateTime={new Date(created).toISOString()}>{date.format(created)} МСК</time>
             <h2>{action}</h2>
-            <p>Проектов: {projects}, навыков: {skills}</p>
+            <p>
+              Проектов: {projects}, навыков: {skills}
+            </p>
             {incomplete && <p>Копия неполная. Для восстановления выберите другую версию.</p>}
           </div>
-          <Button variant="secondary" disabled={busy !== null || incomplete} onClick={() => restore(id, created)}>
+          <Button
+            variant="secondary"
+            disabled={busy !== null || incomplete}
+            onClick={() => restore(id, created)}
+          >
             {busy === id ? 'Восстановление…' : 'Восстановить'}
           </Button>
         </li>

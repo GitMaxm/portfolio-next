@@ -1,14 +1,14 @@
-import type { TSkillLevel } from '../model/types';
+import type { TSkillLevel } from '../model/types'
 
 export const getLevelClass = (level: TSkillLevel): string => {
   switch (level) {
     case 'уверенный':
-      return 'skill-level--confident';
+      return 'skill-level--confident'
     case 'базовый':
-      return 'skill-level--basic';
+      return 'skill-level--basic'
     case 'практический':
-      return 'skill-level--practical';
+      return 'skill-level--practical'
     default:
-      return '';
+      return ''
   }
-};
+}

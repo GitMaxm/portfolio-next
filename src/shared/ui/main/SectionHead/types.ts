@@ -1,10 +1,9 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from 'react'
 
 export interface ISectionHeadProps {
+  title: string
 
-  title: string;
+  as?: 'h1' | 'h2'
 
-  as?: 'h1' | 'h2';
-
-  children?: ReactNode;
+  children?: ReactNode
 }

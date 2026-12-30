@@ -13,13 +13,15 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
     "lint:fsd": "steiger ./src",
-    "fix": "eslint . --fix",
-    "check": "npm run typecheck && npm run lint && npm run lint:fsd",
+    "fix": "npm run lint:fix && npm run format",
+    "check": "npm run format:check && npm run typecheck && npm run lint && npm run lint:fsd",
     "json-server": "node scripts/json-server.mjs",
     "images:prune": "node scripts/prune-images.mjs",
     "og": "node scripts/make-og-cover.mjs",
     "favicon": "node scripts/make-favicon.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,scss}\" \"{scripts,tests}/**/*.mjs\" \"*.config.{ts,mjs}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,scss}\" \"{scripts,tests}/**/*.mjs\" \"*.config.{ts,mjs}\""
   },
   "dependencies": {
     "next": "16.4.6",
@@ -43,14 +45,17 @@
     "lint-staged": "16.2.7",
     "lowdb": "7.0.1",
     "playwright-core": "1.63.0",
+    "prettier": "3.10.3",
     "sass": "1.103.1",
     "steiger": "0.10.0",
     "typescript": "5.9.3"
   },
   "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint --fix"
-    ]
+    "*.{ts,tsx,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{css,scss}": "prettier --write"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {

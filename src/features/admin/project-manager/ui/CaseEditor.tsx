@@ -32,7 +32,7 @@ const Preview = ({ item }: { item: string | File }) => {
     return () => URL.revokeObjectURL(url)
   }, [item])
 
-  return <img ref={ref} alt="" src={typeof item === 'string' ? PROJECT_IMAGES_URL + item : undefined}/>
+  return <img ref={ref} alt="" src={typeof item === 'string' ? PROJECT_IMAGES_URL + item : undefined} />
 }
 
 const Attachments = ({ items, onChange }: IAttachmentsProps) => {
@@ -54,32 +54,64 @@ const Attachments = ({ items, onChange }: IAttachmentsProps) => {
 
   return (
     <details open={items.length > 0}>
-      <summary><FiChevronRight/>Скриншоты{items.length ? ` (${items.length})` : ' (необязательно)'}</summary>
+      <summary>
+        <FiChevronRight />
+        Скриншоты{items.length ? ` (${items.length})` : ' (необязательно)'}
+      </summary>
       <div className={styles.attachments}>
         {items.map((item, index) => (
           <div className={styles.thumbnail} key={index}>
-            <Preview item={item}/>
+            <Preview item={item} />
             <div>
-              <Button variant="ghost" size="sm" disabled={!index} aria-label={`Скриншот ${index + 1} левее`}
-                onClick={() => move(index, index - 1)}><FiChevronLeft/></Button>
-              <Button variant="ghost" size="sm" disabled={index === items.length - 1}
-                aria-label={`Скриншот ${index + 1} правее`} onClick={() => move(index, index + 1)}><FiChevronRight/></Button>
-              <Button variant="ghost" size="sm" aria-label={`Убрать скриншот ${index + 1}`}
-                onClick={() => onChange(items.filter((_, i) => index !== i))}><FiX/></Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={!index}
+                aria-label={`Скриншот ${index + 1} левее`}
+                onClick={() => move(index, index - 1)}
+              >
+                <FiChevronLeft />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={index === items.length - 1}
+                aria-label={`Скриншот ${index + 1} правее`}
+                onClick={() => move(index, index + 1)}
+              >
+                <FiChevronRight />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={`Убрать скриншот ${index + 1}`}
+                onClick={() => onChange(items.filter((_, i) => index !== i))}
+              >
+                <FiX />
+              </Button>
             </div>
           </div>
         ))}
-        <label className={styles.upload} onDragOver={event => event.preventDefault()} onDrop={event => {
-          event.preventDefault()
-          add(event.dataTransfer.files)
-        }}>
+        <label
+          className={styles.upload}
+          onDragOver={event => event.preventDefault()}
+          onDrop={event => {
+            event.preventDefault()
+            add(event.dataTransfer.files)
+          }}
+        >
           Перетащите файлы или выберите на компьютере
-          <input type="file" multiple accept={IMAGE_ACCEPT} onChange={event => {
-            if (event.target.files) {
-              add(event.target.files)
-            }
-            event.target.value = ''
-          }}/>
+          <input
+            type="file"
+            multiple
+            accept={IMAGE_ACCEPT}
+            onChange={event => {
+              if (event.target.files) {
+                add(event.target.files)
+              }
+              event.target.value = ''
+            }}
+          />
         </label>
       </div>
     </details>
@@ -108,46 +140,83 @@ export const CaseEditor = ({ blocks, onChange }: ICaseEditorProps) => {
       <h2>Блоки кейса</h2>
       <p>Появятся под описанием проекта в указанном порядке. Можно оставить пустым.</p>
       <datalist id="case-titles">
-        {['Задача', 'Реализация', 'Функциональность', 'Сложности', 'Результат'].map(title =>
-          <option value={title} key={title}/>,
-        )}
+        {['Задача', 'Реализация', 'Функциональность', 'Сложности', 'Результат'].map(title => (
+          <option value={title} key={title} />
+        ))}
       </datalist>
       {blocks.map((block, index) => {
         const update = (patch: Partial<IEditableBlock>) =>
-          onChange(blocks.map(item => item === block ? { ...block, ...patch } : item))
+          onChange(blocks.map(item => (item === block ? { ...block, ...patch } : item)))
         const number = index + 1
 
         return (
           <div className={styles.row} key={block.key}>
             <details open={block.key.startsWith('new-')}>
-              <summary><FiChevronRight/>{number}. {block.title || 'Новый блок'}</summary>
+              <summary>
+                <FiChevronRight />
+                {number}. {block.title || 'Новый блок'}
+              </summary>
               <div className={styles.fields}>
                 <label>
                   Заголовок
-                  <input required list="case-titles" value={block.title} placeholder="Выберите или напишите свой"
-                    onChange={event => update({ title: event.target.value })}/>
+                  <input
+                    required
+                    list="case-titles"
+                    value={block.title}
+                    placeholder="Выберите или напишите свой"
+                    onChange={event => update({ title: event.target.value })}
+                  />
                 </label>
                 <label>
                   Текст
-                  <textarea required value={block.text} onChange={event => update({ text: event.target.value })}/>
+                  <textarea
+                    required
+                    value={block.text}
+                    onChange={event => update({ text: event.target.value })}
+                  />
                 </label>
-                <Attachments items={block.attachments} onChange={attachments => update({ attachments })}/>
+                <Attachments items={block.attachments} onChange={attachments => update({ attachments })} />
               </div>
             </details>
             <div className={styles.controls}>
-              <Button variant="ghost" size="sm" aria-label={`Блок ${number} выше`} disabled={!index}
-                onClick={() => move(index, index - 1)}><FiChevronUp/></Button>
-              <Button variant="ghost" size="sm" aria-label={`Блок ${number} ниже`} disabled={number === blocks.length}
-                onClick={() => move(index, index + 1)}><FiChevronDown/></Button>
-              <Button variant="ghost" size="sm" aria-label={`Удалить блок ${number}`}
-                onClick={() => remove(block)}><FiTrash2/></Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={`Блок ${number} выше`}
+                disabled={!index}
+                onClick={() => move(index, index - 1)}
+              >
+                <FiChevronUp />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={`Блок ${number} ниже`}
+                disabled={number === blocks.length}
+                onClick={() => move(index, index + 1)}
+              >
+                <FiChevronDown />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                aria-label={`Удалить блок ${number}`}
+                onClick={() => remove(block)}
+              >
+                <FiTrash2 />
+              </Button>
             </div>
           </div>
         )
       })}
-      <Button variant="secondary" onClick={() => onChange([
-        ...blocks, { key: 'new-' + crypto.randomUUID(), title: '', text: '', attachments: [] },
-      ])}>Добавить блок</Button>
+      <Button
+        variant="secondary"
+        onClick={() =>
+          onChange([...blocks, { key: 'new-' + crypto.randomUUID(), title: '', text: '', attachments: [] }])
+        }
+      >
+        Добавить блок
+      </Button>
     </section>
   )
 }

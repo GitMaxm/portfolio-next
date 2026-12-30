@@ -71,7 +71,7 @@ const buildHtml = ({ photo, mark }) => `<!doctype html>
     <img class="mark" src="${mark}" alt="">
     <div class="name">${NAME}</div>
     <div class="role">${ROLE}</div>
-    <div class="stack">${STACK.map((item) => `<span>${item}</span>`).join('')}</div>
+    <div class="stack">${STACK.map(item => `<span>${item}</span>`).join('')}</div>
     <div class="site">${SITE}</div>
   </div>
 </body>
@@ -105,13 +105,15 @@ const run = async () => {
 
     await writeFile(OUT, cover)
 
-    console.log(`${path.relative(process.cwd(), OUT)} — ${WIDTH}×${HEIGHT}, ${Math.round(cover.length / 1024)} КБ`)
+    console.log(
+      `${path.relative(process.cwd(), OUT)} — ${WIDTH}×${HEIGHT}, ${Math.round(cover.length / 1024)} КБ`,
+    )
   } finally {
     await browser.close()
   }
 }
 
-run().catch((error) => {
+run().catch(error => {
   console.error('Не вышло:', error.message)
   process.exitCode = 1
 })

@@ -23,9 +23,14 @@ test('Портфолио в Chrome на отдельной копии данны
     await tab.waitForLoadState('networkidle')
   }
   const upload = async name => {
-    await page.locator('input[type=file]').first().setInputFiles({
-      name, mimeType: 'image/webp', buffer: await readFile(path.join(dir, 'public/img/about/me.webp')),
-    })
+    await page
+      .locator('input[type=file]')
+      .first()
+      .setInputFiles({
+        name,
+        mimeType: 'image/webp',
+        buffer: await readFile(path.join(dir, 'public/img/about/me.webp')),
+      })
     await page.locator('.project img[src^="blob:"]').waitFor()
   }
   const initial = await content()
@@ -46,7 +51,10 @@ test('Портфолио в Chrome на отдельной копии данны
     await button('Сохранить', other).click()
     assert.equal((await result).status(), 412)
     await other.getByText('Данные уже изменены').waitFor()
-    assert.deepEqual((await content()).projects.find(item => item.id === project.id), changed)
+    assert.deepEqual(
+      (await content()).projects.find(item => item.id === project.id),
+      changed,
+    )
     assert((await images()).includes(changed.image.main))
     await other.close()
   })
@@ -80,40 +88,53 @@ test('Портфолио в Chrome на отдельной копии данны
     await page.setViewportSize({ width: 1280, height: 800 })
   })
 
-  await t.test('Наведение на карточки работает только с мышью, фильтры доступны касанием и клавиатурой', async () => {
-    const touch = await browser.newPage({
-      baseURL: base, hasTouch: true, viewport: { width: 375, height: 812 }, reducedMotion: 'reduce',
-    })
-    try {
-      for (const tab of [touch, page]) {
-        await open('/projects/', tab)
-        const card = tab.locator('.project').first()
-        const appearance = () => card.evaluate(element => [
-          getComputedStyle(element).borderColor,
-          getComputedStyle(element.querySelector('.project__title')).color,
-          getComputedStyle(element.querySelector('.project__body'), '::before').transform,
-        ])
-        await tab.mouse.move(0, 0)
-        const before = await appearance()
-        await card.hover()
-        await card.evaluate(element => Promise.all(element.getAnimations({ subtree: true })
-          .filter(animation => animation instanceof CSSTransition).map(animation => animation.finished)))
-        if (tab === touch) {
-          assert.deepEqual(await appearance(), before)
-          const filter = tab.locator('.project-filter button').nth(1)
-          await filter.tap()
-          await tab.locator('.project-filter button:nth-child(2)[aria-pressed=true]').waitFor()
-        } else {
-          assert.notDeepEqual(await appearance(), before)
-          await tab.locator('.project-filter button').first().focus()
-          await tab.keyboard.press('Tab')
-          assert.equal(await tab.locator('.project-filter button:focus-visible').count(), 1)
+  await t.test(
+    'Наведение на карточки работает только с мышью, фильтры доступны касанием и клавиатурой',
+    async () => {
+      const touch = await browser.newPage({
+        baseURL: base,
+        hasTouch: true,
+        viewport: { width: 375, height: 812 },
+        reducedMotion: 'reduce',
+      })
+      try {
+        for (const tab of [touch, page]) {
+          await open('/projects/', tab)
+          const card = tab.locator('.project').first()
+          const appearance = () =>
+            card.evaluate(element => [
+              getComputedStyle(element).borderColor,
+              getComputedStyle(element.querySelector('.project__title')).color,
+              getComputedStyle(element.querySelector('.project__body'), '::before').transform,
+            ])
+          await tab.mouse.move(0, 0)
+          const before = await appearance()
+          await card.hover()
+          await card.evaluate(element =>
+            Promise.all(
+              element
+                .getAnimations({ subtree: true })
+                .filter(animation => animation instanceof CSSTransition)
+                .map(animation => animation.finished),
+            ),
+          )
+          if (tab === touch) {
+            assert.deepEqual(await appearance(), before)
+            const filter = tab.locator('.project-filter button').nth(1)
+            await filter.tap()
+            await tab.locator('.project-filter button:nth-child(2)[aria-pressed=true]').waitFor()
+          } else {
+            assert.notDeepEqual(await appearance(), before)
+            await tab.locator('.project-filter button').first().focus()
+            await tab.keyboard.press('Tab')
+            assert.equal(await tab.locator('.project-filter button:focus-visible').count(), 1)
+          }
         }
+      } finally {
+        await touch.close()
       }
-    } finally {
-      await touch.close()
-    }
-  })
+    },
+  )
 
   if (initial.projects.some(item => item.id === 'portfolio' && !item.draft)) {
     await t.test('Демонстрация админки переключает четыре снимка и закрывается по Escape', async () => {
@@ -202,7 +223,10 @@ test('Портфолио в Chrome на отдельной копии данны
     const { entries, version } = await (await fetch(api + '/backups/')).json()
     const file = project.image.main ?? project.image.preview
     await unlink(path.join(dir, 'public/img/projects', file))
-    const result = await fetch(api + '/backups/' + entries[1].id, { method: 'POST', headers: { 'If-Match': version } })
+    const result = await fetch(api + '/backups/' + entries[1].id, {
+      method: 'POST',
+      headers: { 'If-Match': version },
+    })
     assert.equal(result.status, 200)
     assert((await images()).includes(file))
     const latest = await (await fetch(api + '/backups/')).json()
@@ -225,15 +249,21 @@ test('Портфолио в Chrome на отдельной копии данны
       await editor.getByLabel('Текст').last().fill('Текст блока')
     }
     const buffer = await readFile(path.join(dir, 'public/img/about/me.webp'))
-    await editor.locator('input[type=file]').last().setInputFiles(
-      ['first', 'second', 'third'].map(id => ({ name: `case-${id}.webp`, mimeType: 'image/webp', buffer })),
-    )
+    await editor
+      .locator('input[type=file]')
+      .last()
+      .setInputFiles(
+        ['first', 'second', 'third'].map(id => ({ name: `case-${id}.webp`, mimeType: 'image/webp', buffer })),
+      )
     await button('Скриншот 2 левее').last().click()
     await button('Убрать скриншот 3').last().click()
     await button(`Блок ${previous.length + 2} выше`).click()
     await save()
     const saved = (await current()).blocks
-    assert.deepEqual(saved.slice(-2).map(block => block.title), ['Пример', 'Вводная'])
+    assert.deepEqual(
+      saved.slice(-2).map(block => block.title),
+      ['Пример', 'Вводная'],
+    )
     const [name, other] = saved.at(-2).images
     assert.equal(saved.at(-2).images.length, 2)
     assert.match(name, /^case-second-/)
@@ -251,7 +281,10 @@ test('Портфолио в Chrome на отдельной копии данны
     assert(!(await images()).includes(other))
     await page.goto('about:blank')
     const { entries, version } = await (await fetch(api + '/backups/')).json()
-    const result = await fetch(api + '/backups/' + entries[0].id, { method: 'POST', headers: { 'If-Match': version } })
+    const result = await fetch(api + '/backups/' + entries[0].id, {
+      method: 'POST',
+      headers: { 'If-Match': version },
+    })
     assert.equal(result.status, 200)
     assert.deepEqual((await current()).blocks, saved)
     assert((await images()).includes(other))

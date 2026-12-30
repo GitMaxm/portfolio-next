@@ -1,4 +1,4 @@
-@use "@/shared/styles/variablesAdmin" as *;
+@use '@/shared/styles/variablesAdmin' as *;
 
 .editor {
   display: grid;
@@ -7,8 +7,14 @@
   padding: 20px 0;
   border-block: $border;
 
-  h2 { font: 600 15px $font-mono; }
-  p { color: $color-muted; font-size: 13px; line-height: 1.5; }
+  h2 {
+    font: 600 15px $font-mono;
+  }
+  p {
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.5;
+  }
   summary {
     cursor: pointer;
     font-size: 14px;
@@ -20,16 +26,20 @@
     list-style: none;
   }
 
-  summary::-webkit-details-marker { display: none; }
+  summary::-webkit-details-marker {
+    display: none;
+  }
 
   summary svg {
     flex-shrink: 0;
     color: $color-accent;
     font-size: 18px;
-    transition: transform 360ms cubic-bezier(.2, .8, .2, 1);
+    transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  details[open] > summary svg { transform: rotate(90deg); }
+  details[open] > summary svg {
+    transform: rotate(90deg);
+  }
 
   @supports (interpolate-size: allow-keywords) {
     details::details-content {
@@ -37,7 +47,9 @@
       height: 0;
       overflow: clip;
       opacity: 0;
-      transition: height 420ms cubic-bezier(.25, .75, .2, 1), opacity 240ms,
+      transition:
+        height 420ms cubic-bezier(0.25, 0.75, 0.2, 1),
+        opacity 240ms,
         content-visibility 420ms allow-discrete;
     }
 
@@ -48,7 +60,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    summary svg, details::details-content { transition: none; }
+    summary svg,
+    details::details-content {
+      transition: none;
+    }
   }
 }
 
@@ -71,8 +86,15 @@
   top: 8px;
   right: 8px;
 
-  button { width: 34px; height: 32px; padding: 0; font-size: 16px; }
-  button:last-child { color: $color-danger; }
+  button {
+    width: 34px;
+    height: 32px;
+    padding: 0;
+    font-size: 16px;
+  }
+  button:last-child {
+    color: $color-danger;
+  }
 }
 
 .fields {
@@ -83,10 +105,22 @@
   background: $color-bg;
   border-radius: 0 0 $radius-md $radius-md;
 
-  label { font-size: 13px; font-weight: 600; }
-  input, textarea { margin-top: 6px; font-weight: 400; }
-  summary { font-size: 13px; color: $color-muted; }
-  details[open] summary { margin-bottom: 10px; }
+  label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  input,
+  textarea {
+    margin-top: 6px;
+    font-weight: 400;
+  }
+  summary {
+    font-size: 13px;
+    color: $color-muted;
+  }
+  details[open] summary {
+    margin-bottom: 10px;
+  }
 }
 
 .attachments {
@@ -100,10 +134,22 @@
   border-radius: $radius-md;
   overflow: hidden;
 
-  img { width: 100%; height: 94px; object-fit: contain; background: $color-canvas; }
-  div { display: flex; justify-content: space-evenly; }
-  button { font-size: 16px; }
-  button:last-child { color: $color-danger; }
+  img {
+    width: 100%;
+    height: 94px;
+    object-fit: contain;
+    background: $color-canvas;
+  }
+  div {
+    display: flex;
+    justify-content: space-evenly;
+  }
+  button {
+    font-size: 16px;
+  }
+  button:last-child {
+    color: $color-danger;
+  }
 }
 
 .upload {
@@ -116,10 +162,19 @@
   color: $color-accent-text;
   cursor: pointer;
 
-  &:focus-within { border-color: $color-accent; }
+  &:focus-within {
+    border-color: $color-accent;
+  }
 
   @media (hover: hover) and (pointer: fine) {
-    &:hover { border-color: $color-accent; }
+    &:hover {
+      border-color: $color-accent;
+    }
   }
-  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
 }

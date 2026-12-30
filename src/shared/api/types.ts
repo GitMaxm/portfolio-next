@@ -1,1 +1,1 @@
-export type TRequestOptions = RequestInit;
+export type TRequestOptions = RequestInit

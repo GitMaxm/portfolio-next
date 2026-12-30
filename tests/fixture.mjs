@@ -60,7 +60,15 @@ export async function fixture(t) {
     }
     await rm(dir, { recursive: true, force: true })
   })
-  for (const file of ['content', 'public', 'scripts', 'src', 'tsconfig.json', 'package.json', 'next.config.mjs']) {
+  for (const file of [
+    'content',
+    'public',
+    'scripts',
+    'src',
+    'tsconfig.json',
+    'package.json',
+    'next.config.mjs',
+  ]) {
     await cp(file, path.join(dir, file), { recursive: true })
   }
   await symlink(path.resolve('node_modules'), path.join(dir, 'node_modules'), 'dir')
@@ -70,11 +78,18 @@ export async function fixture(t) {
   stops.push(stopApi)
   const webPort = await freePort()
   const base = `http://${host}:${webPort}`
-  stops.push(await start(dir, ['node_modules/next/dist/bin/next', 'dev', '--webpack', '-H', host, '-p', String(webPort)], {
-    NEXT_PUBLIC_CONTENT_API_URL: api,
-    NEXT_PUBLIC_BASE_PATH: '',
-    NEXT_TELEMETRY_DISABLED: '1',
-  }, base + '/admin/projects/'))
+  stops.push(
+    await start(
+      dir,
+      ['node_modules/next/dist/bin/next', 'dev', '--webpack', '-H', host, '-p', String(webPort)],
+      {
+        NEXT_PUBLIC_CONTENT_API_URL: api,
+        NEXT_PUBLIC_BASE_PATH: '',
+        NEXT_TELEMETRY_DISABLED: '1',
+      },
+      base + '/admin/projects/',
+    ),
+  )
 
   return { dir, api, base, stopApi }
 }

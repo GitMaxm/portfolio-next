@@ -26,7 +26,9 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   background-color: var(--card-bg);
-  transition: border-color var(--hover), transform var(--hover);
+  transition:
+    border-color var(--hover),
+    transform var(--hover);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -57,7 +59,7 @@
 }
 
 a.contact-card__value::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -78,7 +80,7 @@ a.contact-card__value:focus-visible {
 }
 
 .contact-card .copy-btn::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: -7px;
 }

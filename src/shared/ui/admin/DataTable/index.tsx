@@ -31,7 +31,11 @@ export const DataTable = ({ columns, children, align = 'top' }: IDataTableProps)
       <table className={styles.table} data-align={align}>
         <thead>
           <tr>
-            {columns.map(column => <th key={column.id} scope="col">{column.title}</th>)}
+            {columns.map(column => (
+              <th key={column.id} scope="col">
+                {column.title}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>{children}</tbody>
@@ -42,7 +46,9 @@ export const DataTable = ({ columns, children, align = 'top' }: IDataTableProps)
 
 export const TableActions = ({ href, title, deleting, onDelete }: ITableActionsProps) => (
   <span className={styles.rowActions}>
-    <ButtonLink href={href} size="sm" title={`Изменить «${title}»`}>Изменить</ButtonLink>
+    <ButtonLink href={href} size="sm" title={`Изменить «${title}»`}>
+      Изменить
+    </ButtonLink>
     <Button size="sm" variant="danger" disabled={deleting} onClick={onDelete} title={`Удалить «${title}»`}>
       {deleting ? 'Удаление…' : 'Удалить'}
     </Button>
@@ -53,6 +59,8 @@ export const EmptyTable = ({ title, description, href, action }: IEmptyTableProp
   <div className={styles.empty}>
     <p className={styles.emptyTitle}>{title}</p>
     <p className={styles.emptyText}>{description}</p>
-    <ButtonLink href={href} variant="primary">{action}</ButtonLink>
+    <ButtonLink href={href} variant="primary">
+      {action}
+    </ButtonLink>
   </div>
 )

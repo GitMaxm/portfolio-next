@@ -1,0 +1,10 @@
+.next
+out
+coverage
+dist
+build
+next-env.d.ts
+package-lock.json
+content
+public
+.portfolio-backups

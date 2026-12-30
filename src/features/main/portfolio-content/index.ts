@@ -1,4 +1,4 @@
-import 'server-only';
+import 'server-only'
 
-export { projectsContent } from './api/projectsContent';
-export { skillsContent } from './api/skillsContent';
+export { projectsContent } from './api/projectsContent'
+export { skillsContent } from './api/skillsContent'

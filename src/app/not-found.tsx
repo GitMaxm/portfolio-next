@@ -1,29 +1,31 @@
-import './(main)/styles/main.scss';
+import './(main)/styles/main.scss'
 
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { FiArrowRight } from 'react-icons/fi';
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { FiArrowRight } from 'react-icons/fi'
 
-import { assetPath } from '@/shared/config';
-import { THEME_INIT_SCRIPT } from '@/shared/ui/main';
-import { Footer } from '@/widgets/main/footer';
-import { NavBar } from '@/widgets/main/navbar';
+import { assetPath } from '@/shared/config'
+import { THEME_INIT_SCRIPT } from '@/shared/ui/main'
+import { Footer } from '@/widgets/main/footer'
+import { NavBar } from '@/widgets/main/navbar'
 
-import styles from './styles/not-found.module.css';
+import styles from './styles/not-found.module.css'
 
 export const metadata: Metadata = {
   title: 'Страница не найдена',
   robots: { index: false },
-};
+}
 
 export default function NotFound() {
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}/>
+      <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 
-      <a href="#main" className="skip-link">Перейти к содержимому</a>
+      <a href="#main" className="skip-link">
+        Перейти к содержимому
+      </a>
 
-      <NavBar/>
+      <NavBar />
 
       <main id="main" className={styles.page}>
         <div className={`container ${styles.wrapper}`}>
@@ -47,16 +49,18 @@ export default function NotFound() {
           </p>
 
           <div className={styles.actions}>
-            <Link href="/" className="btn">На главную</Link>
+            <Link href="/" className="btn">
+              На главную
+            </Link>
             <Link href="/projects/" className="link link--arrow">
               Все проекты
-              <FiArrowRight aria-hidden="true"/>
+              <FiArrowRight aria-hidden="true" />
             </Link>
           </div>
         </div>
       </main>
 
-      <Footer/>
+      <Footer />
     </>
-  );
+  )
 }

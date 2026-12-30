@@ -1,9 +1,9 @@
 export interface INavigationLink {
-  href: string;
-  label: string;
-  title: string;
+  href: string
+  label: string
+  title: string
 
-  devOnly?: boolean;
+  devOnly?: boolean
 
-  activePrefixes?: string[];
+  activePrefixes?: string[]
 }

@@ -9,7 +9,10 @@ const validId = /^\d{13}-[\w-]{6}$/
 
 export async function listBackups() {
   await mkdir(root, { recursive: true })
-  const ids = (await readdir(root)).filter(id => validId.test(id)).sort().reverse()
+  const ids = (await readdir(root))
+    .filter(id => validId.test(id))
+    .sort()
+    .reverse()
 
   const entries = []
   for (const id of ids) {

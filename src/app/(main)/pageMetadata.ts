@@ -1,13 +1,13 @@
-import type { Metadata } from 'next';
+import type { Metadata } from 'next'
 
-import { SITE_NAME } from '@/shared/config';
+import { SITE_NAME } from '@/shared/config'
 
 interface IPageMetadata {
-  title: string;
-  description: string;
-  path: string;
-  image?: { url: string; width: number; height: number; alt: string };
-  type?: 'website' | 'article';
+  title: string
+  description: string
+  path: string
+  image?: { url: string; width: number; height: number; alt: string }
+  type?: 'website' | 'article'
 }
 
 export const pageMetadata = ({
@@ -35,4 +35,4 @@ export const pageMetadata = ({
     description,
     images: [image],
   },
-});
+})

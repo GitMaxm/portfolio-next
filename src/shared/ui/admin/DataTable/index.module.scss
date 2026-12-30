@@ -1,4 +1,4 @@
-@use "@/shared/styles/variablesAdmin" as *;
+@use '@/shared/styles/variablesAdmin' as *;
 
 .card {
   border: $border;
@@ -73,11 +73,11 @@
   }
 }
 
-.table[data-align="middle"] td {
+.table[data-align='middle'] td {
   vertical-align: middle;
 }
 
-.table tr[aria-busy="true"] {
+.table tr[aria-busy='true'] {
   opacity: 0.5;
 }
 

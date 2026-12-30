@@ -45,25 +45,25 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
   }
 
   const handleFormSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+    e.preventDefault()
 
     if (isSubmitting) {
-      return;
+      return
     }
 
-    const data = new FormData(e.currentTarget);
-    const name = getFormString(data, 'name').trim();
-    const description = getFormString(data, 'description').trim();
+    const data = new FormData(e.currentTarget)
+    const name = getFormString(data, 'name').trim()
+    const description = getFormString(data, 'description').trim()
 
     if (!name || !description) {
-      await swalError('Заполните поле', !name ? 'Укажите название' : 'Добавьте описание');
+      await swalError('Заполните поле', !name ? 'Укажите название' : 'Добавьте описание')
 
-      return;
+      return
     }
 
     // Флаг снимаем только в catch: после успеха уходим со страницы, и до
     // перехода форма должна оставаться заблокированной.
-    setIsSubmitting(true);
+    setIsSubmitting(true)
 
     try {
       const skillData: TSkillDraft = {
@@ -74,33 +74,33 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
         iconPath,
         iconColor,
         iconViewBox,
-      };
-
-      if (isCreate) {
-        await skillsApi.addSkill(skillData);
-        await swalSuccess('Создано!', 'Навык успешно создан');
-      } else if (original) {
-        await skillsApi.updateSkill({ ...skillData, id: original.id }, original);
-        await swalSuccess('Сохранено!', 'Изменения сохранены');
       }
 
-      router.push('/admin/skills/');
+      if (isCreate) {
+        await skillsApi.addSkill(skillData)
+        await swalSuccess('Создано!', 'Навык успешно создан')
+      } else if (original) {
+        await skillsApi.updateSkill({ ...skillData, id: original.id }, original)
+        await swalSuccess('Сохранено!', 'Изменения сохранены')
+      }
+
+      router.push('/admin/skills/')
     } catch (error) {
-      setIsSubmitting(false);
-      await showWriteError(error, 'Не удалось сохранить навык');
+      setIsSubmitting(false)
+      await showWriteError(error, 'Не удалось сохранить навык')
     }
   }
 
   const handleCancelClick = async () => {
     if (isDirty) {
-      const result = await swalConfirm(UNSAVED_CHANGES_MESSAGE, '', 'Уйти');
+      const result = await swalConfirm(UNSAVED_CHANGES_MESSAGE, '', 'Уйти')
 
       if (!result.isConfirmed) {
         return
       }
     }
 
-    router.push('/admin/skills/');
+    router.push('/admin/skills/')
   }
 
   return {

@@ -1,19 +1,18 @@
-import "@/app/styles/global.scss";
+import '@/app/styles/global.scss'
 
-import type { Metadata } from 'next';
-import { Onest } from 'next/font/google';
-import type { ReactNode } from 'react';
+import type { Metadata } from 'next'
+import { Onest } from 'next/font/google'
+import type { ReactNode } from 'react'
 
-import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/shared/config';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/shared/config'
 
 const onest = Onest({
   subsets: ['latin', 'cyrillic'],
   variable: '--font-onest',
   display: 'swap',
-});
+})
 
 export const metadata: Metadata = {
-
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
@@ -42,14 +41,12 @@ export const metadata: Metadata = {
   other: {
     'msapplication-TileColor': '#26292d',
   },
-};
+}
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ru" className={onest.variable}>
-      <body suppressHydrationWarning>
-        {children}
-      </body>
+      <body suppressHydrationWarning>{children}</body>
     </html>
-  );
+  )
 }

@@ -9,15 +9,16 @@
 }
 
 .header::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   background-image:
-    url("./header-bg.png"),
-    radial-gradient(560px circle at 76% 46%, rgba(92, 98, 236, 0.2), transparent 70%);
+    url('./header-bg.png'), radial-gradient(560px circle at 76% 46%, rgba(92, 98, 236, 0.2), transparent 70%);
   background-repeat: no-repeat;
   background-size: 760px, auto;
-  background-position: right 4% center, center;
+  background-position:
+    right 4% center,
+    center;
   animation: text-focus-in 0.9s var(--ease-out) both;
 }
 
@@ -56,7 +57,7 @@
 }
 
 .header__dot::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -119,7 +120,9 @@
 @media (max-width: 900px) {
   .header::before {
     background-size: 520px, auto;
-    background-position: right -180px top 24px, center;
+    background-position:
+      right -180px top 24px,
+      center;
   }
 }
 

@@ -12,7 +12,7 @@ interface IOptionFieldProps {
 export const OptionField = ({ label, options, selected, onToggle }: IOptionFieldProps) => (
   <FormField label={label}>
     <div className={styles.grid}>
-      {options.map((option) => {
+      {options.map(option => {
         const isSelected = selected.has(option)
 
         return (

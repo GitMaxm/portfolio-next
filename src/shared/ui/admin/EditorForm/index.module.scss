@@ -1,4 +1,4 @@
-@use "@/shared/styles/variablesAdmin" as *;
+@use '@/shared/styles/variablesAdmin' as *;
 
 .form {
   display: flex;
@@ -11,7 +11,7 @@
   background-color: $color-bg;
   box-shadow: $shadow-sm;
 
-  input:not([type="checkbox"], [type="file"]),
+  input:not([type='checkbox'], [type='file']),
   select,
   textarea {
     width: 100%;

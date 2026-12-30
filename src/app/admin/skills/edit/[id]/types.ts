@@ -1,3 +1,3 @@
 export interface IAdminSkillEditProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string }>
 }

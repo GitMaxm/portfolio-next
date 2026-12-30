@@ -1,31 +1,31 @@
-import './style.css';
+import './style.css'
 
-import Image from 'next/image';
+import Image from 'next/image'
 
-import { PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL } from '@/shared/config';
+import { PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL } from '@/shared/config'
 
-import type { IProjectLinks } from '../model/types';
-import { ProjectLink } from './ProjectLink';
-import type { IProjectCardProps } from './types';
+import type { IProjectLinks } from '../model/types'
+import { ProjectLink } from './ProjectLink'
+import type { IProjectCardProps } from './types'
 
-const VISIBLE_TOOLS = 4;
+const VISIBLE_TOOLS = 4
 
 const getLinksLabel = ({ preview, gitHub }: IProjectLinks): string | null => {
   if (preview && gitHub) {
-    return 'Демо и код';
+    return 'Демо и код'
   }
 
   if (preview) {
-    return 'Демо';
+    return 'Демо'
   }
 
-  return gitHub ? 'Код на GitHub' : null;
-};
+  return gitHub ? 'Код на GitHub' : null
+}
 
 export const ProjectCard = ({ project, previewUrl }: IProjectCardProps) => {
-  const cover = project.image?.preview ?? project.image?.main;
-  const linksLabel = getLinksLabel(project.links);
-  const tools = (project.tools ?? []).filter((tool) => tool !== project.stack);
+  const cover = project.image?.preview ?? project.image?.main
+  const linksLabel = getLinksLabel(project.links)
+  const tools = (project.tools ?? []).filter(tool => tool !== project.stack)
 
   return (
     <li className="project">
@@ -53,17 +53,15 @@ export const ProjectCard = ({ project, previewUrl }: IProjectCardProps) => {
 
           {tools.length > 0 && (
             <ul className="project__tools">
-              {tools.slice(0, VISIBLE_TOOLS).map((tool) => (
+              {tools.slice(0, VISIBLE_TOOLS).map(tool => (
                 <li key={tool}>{tool}</li>
               ))}
 
-              {tools.length > VISIBLE_TOOLS && (
-                <li>+{tools.length - VISIBLE_TOOLS}</li>
-              )}
+              {tools.length > VISIBLE_TOOLS && <li>+{tools.length - VISIBLE_TOOLS}</li>}
             </ul>
           )}
         </div>
       </ProjectLink>
     </li>
-  );
+  )
 }

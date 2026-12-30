@@ -4,42 +4,42 @@ import { type ISkill, skillsApi, type TSkillId } from '@/entities/main/skill'
 import { showWriteError, swalConfirm, swalSuccess } from '@/shared/lib'
 
 export const useSkills = (initialSkills: ISkill[]) => {
-  const [skills, setSkills] = useState<ISkill[]>(initialSkills);
-  const [deletingId, setDeletingId] = useState<TSkillId | null>(null);
+  const [skills, setSkills] = useState<ISkill[]>(initialSkills)
+  const [deletingId, setDeletingId] = useState<TSkillId | null>(null)
 
   const handleDeleteClick = async (id: TSkillId) => {
     if (deletingId !== null) {
-      return;
+      return
     }
 
-    const result = await swalConfirm('Удалить навык?', 'Это действие нельзя отменить');
+    const result = await swalConfirm('Удалить навык?', 'Это действие нельзя отменить')
 
     if (!result.isConfirmed) {
-      return;
+      return
     }
 
-    setDeletingId(id);
+    setDeletingId(id)
 
     try {
-      const deleted = skills.find(item => item.id === id);
+      const deleted = skills.find(item => item.id === id)
 
       if (!deleted) {
-        return;
+        return
       }
 
-      await skillsApi.deleteSkill(deleted);
-      setSkills(prev => prev.filter(s => s.id !== id));
-      await swalSuccess('Удалено', 'Навык удалён');
+      await skillsApi.deleteSkill(deleted)
+      setSkills(prev => prev.filter(s => s.id !== id))
+      await swalSuccess('Удалено', 'Навык удалён')
     } catch (error) {
-      await showWriteError(error, 'Не удалось удалить навык');
+      await showWriteError(error, 'Не удалось удалить навык')
     } finally {
-      setDeletingId(null);
+      setDeletingId(null)
     }
-  };
+  }
 
   return {
     skills,
     deletingId,
     handleDeleteClick,
-  };
-};
+  }
+}

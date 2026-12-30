@@ -37,15 +37,17 @@ json-server запускается своим скриптом `scripts/json-ser
 | `npm run dev` | дев-сервер |
 | `npm run build` | статическая сборка в `out/`; посмотреть — `npx serve out` |
 | `npm run json-server` | API админки из `content/portfolio.json` |
-| `npm run check` | типы, ESLint и слои FSD; по отдельности — `typecheck`, `lint`, `lint:fsd` |
+| `npm run check` | Prettier, типы, ESLint и слои FSD |
 | `npm test` | тесты контента и Playwright в Chrome на временной копии сайта |
 | `npm run content:check` | проверка полей, ссылок, ID, навыков, подборки и файлов обложек перед сборкой |
-| `npm run fix` | автофикс ESLint |
+| `npm run fix` | автофикс ESLint и форматирование Prettier |
+| `npm run format` | форматирование исходников, стилей, скриптов и тестов |
+| `npm run format:check` | проверка форматирования без записи |
 | `npm run images:prune` | неиспользуемые картинки проектов; `-- --yes` — удалить |
 | `npm run og` | пересобрать OG-обложку `public/img/og/cover.png` |
 | `npm run favicon` | собрать `favicon.ico` и `apple-icon.png` из `src/app/icon.svg` |
 
-Pre-commit хук прогоняет файлы коммита через `eslint --fix`, затем запускает
+Перед коммитом хук запускает ESLint и Prettier для изменённых файлов, затем
 `typecheck` и `lint:fsd`. Если хук упал, коммит не создаётся.
 
 ## Страницы

@@ -8,13 +8,7 @@ import { Button } from '@/shared/ui/admin'
 import type { IImageUploadProps } from '../model/types'
 import styles from './ImageUpload.module.scss'
 
-export const ImageUpload = ({
-  fileName,
-  previewUrl,
-  busyLabel,
-  onSelect,
-  onRemove,
-}: IImageUploadProps) => {
+export const ImageUpload = ({ fileName, previewUrl, busyLabel, onSelect, onRemove }: IImageUploadProps) => {
   const [isOver, setIsOver] = useState(false)
 
   const inputId = useId()
@@ -56,14 +50,11 @@ export const ImageUpload = ({
         onDragLeave={() => setIsOver(false)}
         onDrop={handleDrop}
       >
-        {fileName && !isBusy
-          ? <img className={styles.preview} src={previewUrl ?? PROJECT_IMAGES_URL + fileName} alt=""/>
-          : (
-            <span className={styles.placeholder}>
-              {busyLabel ?? 'Перетащите файл или нажмите'}
-            </span>
-          )
-        }
+        {fileName && !isBusy ? (
+          <img className={styles.preview} src={previewUrl ?? PROJECT_IMAGES_URL + fileName} alt="" />
+        ) : (
+          <span className={styles.placeholder}>{busyLabel ?? 'Перетащите файл или нажмите'}</span>
+        )}
 
         <input
           id={inputId}
@@ -79,7 +70,9 @@ export const ImageUpload = ({
         <span className={styles.fileName}>{fileName || 'файл не выбран'}</span>
 
         {fileName && !isBusy && (
-          <Button size="sm" variant="danger" onClick={onRemove}>Убрать</Button>
+          <Button size="sm" variant="danger" onClick={onRemove}>
+            Убрать
+          </Button>
         )}
       </div>
     </div>

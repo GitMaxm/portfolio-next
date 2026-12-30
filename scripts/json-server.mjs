@@ -41,7 +41,7 @@ watch(CONTENT_FILE, { awaitWriteFinish: { stabilityThreshold: 200 } }).on('chang
     return
   }
 
-  db.read().catch((error) => {
+  db.read().catch(error => {
     console.error(`Не удалось перечитать content/portfolio.json: ${error.message}`)
   })
 })
@@ -76,8 +76,10 @@ async function write(req, res) {
   }
 
   const action = { POST: 'Создание', PUT: 'Изменение', PATCH: 'Изменение', DELETE: 'Удаление' }[req.method]
-  const target = collection === 'homepage' ? 'Подборка' : current?.title || current?.name ||
-    (collection === 'skills' ? 'Навык' : 'Проект')
+  const target =
+    collection === 'homepage'
+      ? 'Подборка'
+      : current?.title || current?.name || (collection === 'skills' ? 'Навык' : 'Проект')
 
   await snapshot(db.data, `${action}: ${target}`)
   app.handler(req, res)
@@ -93,7 +95,9 @@ createServer((req, res) => {
   }
 
   if (req.method === 'GET' && req.url === '/backups/') {
-    writes.then(listBackups).then(entries => send(res, 200, { entries, version: version(db.data) }))
+    writes
+      .then(listBackups)
+      .then(entries => send(res, 200, { entries, version: version(db.data) }))
       .catch(() => send(res, 500, { error: 'Не удалось прочитать копии' }))
     return
   }
@@ -103,12 +107,14 @@ createServer((req, res) => {
   }
 
   // Проверка версии и запись должны выполняться последовательно даже при одновременных запросах.
-  writes = writes.then(() => write(req, res)).catch(error => {
-    console.error(error.message)
-    if (!res.headersSent) {
-      send(res, 500, { error: 'Не удалось сохранить данные' })
-    }
-  })
+  writes = writes
+    .then(() => write(req, res))
+    .catch(error => {
+      console.error(error.message)
+      if (!res.headersSent) {
+        send(res, 500, { error: 'Не удалось сохранить данные' })
+      }
+    })
 }).listen(PORT, HOST, () => {
   console.log(`json-server: http://${HOST}:${PORT}/ — content/portfolio.json`)
 })

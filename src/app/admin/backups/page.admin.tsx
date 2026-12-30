@@ -19,7 +19,7 @@ export default async function BackupsPage() {
         title="Резервные копии"
         description="Здесь хранятся пять последних версий перед изменениями. Каждая включает проекты, обложки, подборку и навыки."
       />
-      <BackupList {...backups}/>
+      <BackupList {...backups} />
     </>
   )
 }

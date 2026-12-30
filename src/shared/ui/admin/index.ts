@@ -1,10 +1,5 @@
 export { Button, ButtonLink } from './Button'
-export type {
-  IButtonLinkProps,
-  IButtonProps,
-  TButtonSize,
-  TButtonVariant,
-} from './Button/types'
+export type { IButtonLinkProps, IButtonProps, TButtonSize, TButtonVariant } from './Button/types'
 export { DataTable, EmptyTable, TableActions } from './DataTable'
 export { EditorForm } from './EditorForm'
 export { FormField } from './FormField'

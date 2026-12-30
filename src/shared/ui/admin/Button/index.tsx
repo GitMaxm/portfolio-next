@@ -13,8 +13,7 @@ export const Button = ({
   type = 'button',
   ...rest
 }: IButtonProps) => {
-
-  return <button type={type} className={classes(variant, size, className)} {...rest}/>
+  return <button type={type} className={classes(variant, size, className)} {...rest} />
 }
 
 /** Переход — это ссылка: работает средний клик, префетч и открытие в новой вкладке. */
@@ -25,7 +24,6 @@ export const ButtonLink = ({
   children,
   title,
 }: IButtonLinkProps) => {
-
   return (
     <Link href={href} title={title} className={classes(variant, size)}>
       {children}

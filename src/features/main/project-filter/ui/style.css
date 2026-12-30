@@ -15,7 +15,10 @@
   font-family: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
-  transition: border-color var(--hover), color var(--hover), background-color var(--hover);
+  transition:
+    border-color var(--hover),
+    color var(--hover),
+    background-color var(--hover);
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -1,13 +1,13 @@
-'use client';
+'use client'
 
-import './style.css';
+import './style.css'
 
-import { assetPath } from '@/shared/config';
+import { assetPath } from '@/shared/config'
 
-import { useDarkMode } from './hooks/useDarkMode';
+import { useDarkMode } from './hooks/useDarkMode'
 
 export const BtnDarkMode = () => {
-  const { isDark, handleDarkModeClick } = useDarkMode();
+  const { isDark, handleDarkModeClick } = useDarkMode()
 
   return (
     <button
@@ -17,8 +17,8 @@ export const BtnDarkMode = () => {
       aria-label="Тёмная тема"
       aria-pressed={isDark ?? undefined}
     >
-      <img src={assetPath('/img/icons/dark-mode/sun.svg')} alt="" className="dark-mode-btn__icon"/>
-      <img src={assetPath('/img/icons/dark-mode/moon.svg')} alt="" className="dark-mode-btn__icon"/>
+      <img src={assetPath('/img/icons/dark-mode/sun.svg')} alt="" className="dark-mode-btn__icon" />
+      <img src={assetPath('/img/icons/dark-mode/moon.svg')} alt="" className="dark-mode-btn__icon" />
     </button>
-  );
-};
+  )
+}

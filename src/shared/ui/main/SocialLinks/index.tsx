@@ -1,9 +1,8 @@
-import "./style.css";
+import './style.css'
 
-import { SOCIAL_LINKS } from "@/shared/config";
+import { SOCIAL_LINKS } from '@/shared/config'
 
 export const SocialLinks = () => {
-
   return (
     <ul className="social">
       {SOCIAL_LINKS.map(({ title, url, icon }) => (
@@ -20,5 +19,5 @@ export const SocialLinks = () => {
         </li>
       ))}
     </ul>
-  );
-};
+  )
+}

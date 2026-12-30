@@ -1,4 +1,4 @@
 export interface IProjectFilter {
-  title: string;
-  category: string;
+  title: string
+  category: string
 }

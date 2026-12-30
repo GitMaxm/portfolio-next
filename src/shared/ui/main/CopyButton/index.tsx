@@ -44,9 +44,9 @@ export const CopyButton = ({ value, label }: ICopyButtonProps) => {
       aria-label={LABELS[status] ?? label}
       title={LABELS[status] ?? label}
     >
-      {status === 'copied' && <FiCheck aria-hidden="true"/>}
-      {status === 'failed' && <FiX aria-hidden="true"/>}
-      {status === 'idle' && <FiCopy aria-hidden="true"/>}
+      {status === 'copied' && <FiCheck aria-hidden="true" />}
+      {status === 'failed' && <FiX aria-hidden="true" />}
+      {status === 'idle' && <FiCopy aria-hidden="true" />}
     </button>
   )
 }

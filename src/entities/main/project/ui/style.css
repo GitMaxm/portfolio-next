@@ -9,7 +9,9 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   background-color: var(--card-bg);
-  transition: border-color var(--hover), transform var(--hover);
+  transition:
+    border-color var(--hover),
+    transform var(--hover);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -57,7 +59,7 @@
 }
 
 .project__body::before {
-  content: "";
+  content: '';
   position: absolute;
   top: -2px;
   right: 0;

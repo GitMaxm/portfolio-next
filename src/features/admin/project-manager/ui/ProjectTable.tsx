@@ -1,15 +1,12 @@
-import { THEAD_TABLE } from "@/shared/config";
-import { DataTable, EmptyTable, TableActions } from "@/shared/ui/admin";
+import { THEAD_TABLE } from '@/shared/config'
+import { DataTable, EmptyTable, TableActions } from '@/shared/ui/admin'
 
-import type { IProjectTableProps } from '../model/types';
-import styles from './ProjectTable.module.scss';
+import type { IProjectTableProps } from '../model/types'
+import styles from './ProjectTable.module.scss'
 
-const renderList = (items?: string[]) => (
-  Array.isArray(items) && items.length > 0 ? items.join(' · ') : '—'
-);
+const renderList = (items?: string[]) => (Array.isArray(items) && items.length > 0 ? items.join(' · ') : '—')
 
 export const ProjectTable = ({ projects, deletingId, onDeleteClick }: IProjectTableProps) => {
-
   if (projects.length === 0) {
     return (
       <EmptyTable
@@ -18,7 +15,7 @@ export const ProjectTable = ({ projects, deletingId, onDeleteClick }: IProjectTa
         href="/admin/projects/new/"
         action="Добавить проект"
       />
-    );
+    )
   }
 
   return (
@@ -32,7 +29,9 @@ export const ProjectTable = ({ projects, deletingId, onDeleteClick }: IProjectTa
             {draft && <span className={styles.draftBadge}>черновик</span>}
           </td>
 
-          <td><span className={styles.tag}>{stack}</span></td>
+          <td>
+            <span className={styles.tag}>{stack}</span>
+          </td>
 
           <td className={styles.cellWide}>
             <span className={styles.clamp}>{renderList(tools)}</span>
@@ -55,8 +54,12 @@ export const ProjectTable = ({ projects, deletingId, onDeleteClick }: IProjectTa
 
           <td>
             <span className={styles.stackList}>
-              <a href={links.gitHub} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href={links.preview} target="_blank" rel="noopener noreferrer">Превью</a>
+              <a href={links.gitHub} target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+              <a href={links.preview} target="_blank" rel="noopener noreferrer">
+                Превью
+              </a>
             </span>
           </td>
 

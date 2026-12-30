@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
+import type { Metadata } from 'next'
+import { Suspense } from 'react'
 
-import { projectsApi } from "@/entities/main/project";
-import { ProjectList } from "@/features/admin/project-manager";
-import { ButtonLink, PageHeader, TableSkeleton } from "@/shared/ui/admin";
+import { projectsApi } from '@/entities/main/project'
+import { ProjectList } from '@/features/admin/project-manager'
+import { ButtonLink, PageHeader, TableSkeleton } from '@/shared/ui/admin'
 
-export const metadata: Metadata = { title: 'Проекты' };
+export const metadata: Metadata = { title: 'Проекты' }
 
 /**
  * Загрузку держим в отдельном компоненте: заголовок отдаётся сразу, таблица
@@ -13,13 +13,12 @@ export const metadata: Metadata = { title: 'Проекты' };
  * notFound() на соседних страницах вернёт 200 вместо 404.
  */
 async function ProjectsData() {
-  const [projects, homepage] = await Promise.all([projectsApi.getProjects(), projectsApi.getHomepage()]);
+  const [projects, homepage] = await Promise.all([projectsApi.getProjects(), projectsApi.getHomepage()])
 
-  return <ProjectList initialProjects={projects} featuredIds={homepage.projectIds}/>;
+  return <ProjectList initialProjects={projects} featuredIds={homepage.projectIds} />
 }
 
 export default function AdminProjectsPage() {
-
   return (
     <>
       <PageHeader
@@ -27,13 +26,15 @@ export default function AdminProjectsPage() {
         title="Проекты"
         description="Работы, которые видны на главной и в разделе «Проекты»."
         actions={
-          <ButtonLink href="/admin/projects/new/" variant="primary">Добавить проект</ButtonLink>
+          <ButtonLink href="/admin/projects/new/" variant="primary">
+            Добавить проект
+          </ButtonLink>
         }
       />
 
-      <Suspense fallback={<TableSkeleton/>}>
-        <ProjectsData/>
+      <Suspense fallback={<TableSkeleton />}>
+        <ProjectsData />
       </Suspense>
     </>
-  );
+  )
 }

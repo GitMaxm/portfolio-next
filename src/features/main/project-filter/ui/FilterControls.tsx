@@ -1,7 +1,6 @@
-import type { IFilterControlsProps } from "../model/types";
+import type { IFilterControlsProps } from '../model/types'
 
 export const FilterControls = ({ filters, activeFilter, onFilterClick }: IFilterControlsProps) => {
-
   return (
     <div className="project-filter" role="group" aria-label="Фильтр по стеку">
       {filters.map(item => (
@@ -16,5 +15,5 @@ export const FilterControls = ({ filters, activeFilter, onFilterClick }: IFilter
         </button>
       ))}
     </div>
-  );
-};
+  )
+}

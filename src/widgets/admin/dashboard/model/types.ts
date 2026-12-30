@@ -1,7 +1,7 @@
-import type { IProject } from '@/entities/main/project';
-import type { ISkill } from '@/entities/main/skill';
+import type { IProject } from '@/entities/main/project'
+import type { ISkill } from '@/entities/main/skill'
 
 export interface IDashboardProps {
-  projects: IProject[];
-  skills: ISkill[];
+  projects: IProject[]
+  skills: ISkill[]
 }

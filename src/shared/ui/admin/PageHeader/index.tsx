@@ -2,7 +2,6 @@ import styles from './index.module.scss'
 import type { IPageHeaderProps } from './types'
 
 export const PageHeader = ({ title, eyebrow, description, actions }: IPageHeaderProps) => {
-
   return (
     <header className={styles.header}>
       <div className={styles.text}>

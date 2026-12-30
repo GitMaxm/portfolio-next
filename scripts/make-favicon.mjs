@@ -11,9 +11,12 @@ const ICO_SIZES = [16, 32, 48]
 const APPLE_SIZE = 180
 
 const render = (svg, size) =>
-  sharp(svg, { density: 72 * (size / 32) * 2 }).resize(size, size).png().toBuffer()
+  sharp(svg, { density: 72 * (size / 32) * 2 })
+    .resize(size, size)
+    .png()
+    .toBuffer()
 
-const toIco = (images) => {
+const toIco = images => {
   const header = Buffer.alloc(6)
   header.writeUInt16LE(0, 0)
   header.writeUInt16LE(1, 2)
@@ -37,9 +40,7 @@ const toIco = (images) => {
 
 const svg = await readFile(SOURCE)
 
-const icoImages = await Promise.all(
-  ICO_SIZES.map(async (size) => ({ size, data: await render(svg, size) })),
-)
+const icoImages = await Promise.all(ICO_SIZES.map(async size => ({ size, data: await render(svg, size) })))
 await writeFile(path.join(APP, 'favicon.ico'), toIco(icoImages))
 
 const apple = await sharp({

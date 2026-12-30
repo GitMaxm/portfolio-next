@@ -1,17 +1,17 @@
 'use client'
 
-import { useState } from "react"
+import { useState } from 'react'
 
-import { LIBRARIES_LIST, ProjectCard, STACK_OPTIONS, TOOLS_LIST } from "@/entities/main/project"
-import { EditorForm, FormField } from "@/shared/ui/admin"
+import { LIBRARIES_LIST, ProjectCard, STACK_OPTIONS, TOOLS_LIST } from '@/entities/main/project'
+import { EditorForm, FormField } from '@/shared/ui/admin'
 
-import type { IProjectFormProps } from "../model/types"
-import { useProjectForm } from "../model/useProjectForm"
-import { CaseEditor } from "./CaseEditor"
-import { OptionField } from "./OptionField"
+import type { IProjectFormProps } from '../model/types'
+import { useProjectForm } from '../model/useProjectForm'
+import { CaseEditor } from './CaseEditor'
+import { OptionField } from './OptionField'
 import styles from './ProjectForm.module.scss'
-import { ProjectImageField } from "./ProjectImageField"
-import { ProjectLinksField } from "./ProjectLinksField"
+import { ProjectImageField } from './ProjectImageField'
+import { ProjectLinksField } from './ProjectLinksField'
 
 export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
   const {
@@ -66,21 +66,28 @@ export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
         </FormField>
 
         <FormField htmlFor="f-stack" label="Стек">
-          <select
-            id="f-stack"
-            name="stack"
-            value={stack}
-            onChange={event => setStack(event.target.value)}
-          >
-            {STACK_OPTIONS.map((stack) => (
-              <option key={stack} value={stack}>{stack}</option>
+          <select id="f-stack" name="stack" value={stack} onChange={event => setStack(event.target.value)}>
+            {STACK_OPTIONS.map(stack => (
+              <option key={stack} value={stack}>
+                {stack}
+              </option>
             ))}
           </select>
         </FormField>
 
-        <OptionField label="Инструменты" options={TOOLS_LIST} selected={selectedTools} onToggle={handleToolClick}/>
+        <OptionField
+          label="Инструменты"
+          options={TOOLS_LIST}
+          selected={selectedTools}
+          onToggle={handleToolClick}
+        />
 
-        <OptionField label="Библиотеки" options={LIBRARIES_LIST} selected={selectedLibraries} onToggle={handleLibraryClick}/>
+        <OptionField
+          label="Библиотеки"
+          options={LIBRARIES_LIST}
+          selected={selectedLibraries}
+          onToggle={handleLibraryClick}
+        />
 
         <FormField htmlFor="f-desc" label="Описание">
           <textarea
@@ -110,10 +117,10 @@ export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
           onPreviewLinkChange={setPreviewLink}
         />
 
-        <CaseEditor blocks={blocks} onChange={updateBlocks}/>
+        <CaseEditor blocks={blocks} onChange={updateBlocks} />
 
         <label className={styles.draft}>
-          <input type="checkbox" name="draft" defaultChecked={project?.draft ?? false}/>
+          <input type="checkbox" name="draft" defaultChecked={project?.draft ?? false} />
           <span>
             Черновик
             <span className={styles.draftHint}>Проект виден только в админке и не попадает на сайт</span>

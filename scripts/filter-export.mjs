@@ -25,4 +25,6 @@ for (const name of files) {
   }
 }
 
-console.log(`Опубликовано проектов: ${projects.length}. Изображений в сборке: ${images.size}. Исключено: ${files.length - images.size}.`)
+console.log(
+  `Опубликовано проектов: ${projects.length}. Изображений в сборке: ${images.size}. Исключено: ${files.length - images.size}.`,
+)

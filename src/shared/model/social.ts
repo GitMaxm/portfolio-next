@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from 'react'
 
 export interface ISocialLink {
-  title: string;
-  url: string;
-  icon: ReactNode;
+  title: string
+  url: string
+  icon: ReactNode
 }

@@ -1,20 +1,18 @@
 'use client'
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 
-import { ADMIN_NAV_LINKS } from '@/shared/config';
+import { ADMIN_NAV_LINKS } from '@/shared/config'
 
-import styles from "./index.module.scss";
+import styles from './index.module.scss'
 
 export const Sidebar = () => {
-  const pathname = usePathname();
+  const pathname = usePathname()
 
   // Обзор лежит в корне админки, поэтому по префиксу его пришлось бы
   // подсвечивать на каждой вложенной странице — сверяем точно.
-  const isActive = (href: string) => (
-    href === '/admin/' ? pathname === href : pathname.startsWith(href)
-  );
+  const isActive = (href: string) => (href === '/admin/' ? pathname === href : pathname.startsWith(href))
 
   return (
     <aside className={styles.sidebar}>
@@ -28,7 +26,7 @@ export const Sidebar = () => {
 
         <ul>
           {ADMIN_NAV_LINKS.map(({ href, label }) => {
-            const active = isActive(href);
+            const active = isActive(href)
 
             return (
               <li key={href}>

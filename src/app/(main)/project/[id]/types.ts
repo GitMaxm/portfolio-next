@@ -1,3 +1,3 @@
 export interface IProjectPageProps {
-  params: Promise<{ id: string }>;
+  params: Promise<{ id: string }>
 }

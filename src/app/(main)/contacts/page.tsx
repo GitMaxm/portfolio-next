@@ -1,9 +1,9 @@
-import './style.css';
+import './style.css'
 
-import { CONTACTS } from "@/shared/config";
-import { CopyButton, SectionHead } from "@/shared/ui/main";
+import { CONTACTS } from '@/shared/config'
+import { CopyButton, SectionHead } from '@/shared/ui/main'
 
-import { pageMetadata } from '../pageMetadata';
+import { pageMetadata } from '../pageMetadata'
 
 export const metadata = pageMetadata({
   title: 'Контакты',
@@ -11,18 +11,17 @@ export const metadata = pageMetadata({
     'Связаться с фронтенд-разработчиком Максимом Иваненко: Telegram и почта. ' +
     'Москва, открыт к работе над новыми и существующими проектами.',
   path: '/contacts/',
-});
+})
 
-const [emailLocal, emailDomain] = CONTACTS.email.split('@');
-const [gitHubHost, gitHubUser] = CONTACTS.gitHubLink.replace('https://', '').split('/');
+const [emailLocal, emailDomain] = CONTACTS.email.split('@')
+const [gitHubHost, gitHubUser] = CONTACTS.gitHubLink.replace('https://', '').split('/')
 
 const Contacts = () => {
   return (
     <main id="main" className="section">
       <div className="container">
         <SectionHead as="h1" title="Контакты">
-          Пишите в Telegram или на почту, отвечаю в тот же день.
-          Расскажите про задачу, и я предложу решение.
+          Пишите в Telegram или на почту, отвечаю в тот же день. Расскажите про задачу, и я предложу решение.
         </SectionHead>
 
         <ul className="contacts">
@@ -43,9 +42,10 @@ const Contacts = () => {
             <span className="contact-card__path">Почта</span>
             <div className="contact-card__row">
               <a className="contact-card__value" href={CONTACTS.emailLink}>
-                {emailLocal}<wbr/>@{emailDomain}
+                {emailLocal}
+                <wbr />@{emailDomain}
               </a>
-              <CopyButton value={CONTACTS.email} label="Скопировать почту"/>
+              <CopyButton value={CONTACTS.email} label="Скопировать почту" />
             </div>
             <span className="contact-card__hint">Для задач с подробным описанием и файлами</span>
           </li>
@@ -58,7 +58,8 @@ const Contacts = () => {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {gitHubHost}/<wbr/>{gitHubUser}
+              {gitHubHost}/<wbr />
+              {gitHubUser}
             </a>
             <span className="contact-card__hint">Код проектов и этого сайта</span>
           </li>
@@ -71,7 +72,7 @@ const Contacts = () => {
         </ul>
       </div>
     </main>
-  );
-};
+  )
+}
 
-export default Contacts;
+export default Contacts

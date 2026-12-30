@@ -7,7 +7,7 @@ const CONTENT_FILE = path.join(process.cwd(), 'content', 'portfolio.json')
 
 const GENERATED_NAME = /-[0-9a-f]{6,16}(-card)?\.webp$/
 
-const formatSize = (bytes) => `${Math.round(bytes / 1024)} КБ`
+const formatSize = bytes => `${Math.round(bytes / 1024)} КБ`
 
 const collectUsedNames = async () => {
   const { projects = [] } = JSON.parse(await readFile(CONTENT_FILE, 'utf8'))
@@ -15,7 +15,10 @@ const collectUsedNames = async () => {
   const used = new Set()
 
   for (const project of projects) {
-    for (const name of [...Object.values(project.image ?? {}), ...(project.blocks ?? []).flatMap(block => [block.image, ...(block.images ?? [])])]) {
+    for (const name of [
+      ...Object.values(project.image ?? {}),
+      ...(project.blocks ?? []).flatMap(block => [block.image, ...(block.images ?? [])]),
+    ]) {
       if (name) {
         used.add(name)
       }
@@ -25,10 +28,8 @@ const collectUsedNames = async () => {
   return used
 }
 
-const describe = async (names) => {
-  const sizes = await Promise.all(
-    names.map(async (name) => (await stat(path.join(IMAGES_DIR, name))).size),
-  )
+const describe = async names => {
+  const sizes = await Promise.all(names.map(async name => (await stat(path.join(IMAGES_DIR, name))).size))
 
   return { sizes, total: sizes.reduce((sum, size) => sum + size, 0) }
 }
@@ -38,11 +39,13 @@ const run = async () => {
 
   const [used, files] = await Promise.all([collectUsedNames(), readdir(IMAGES_DIR)])
 
-  const generated = files.filter((file) => GENERATED_NAME.test(file))
-  const orphans = generated.filter((file) => !used.has(file)).sort()
+  const generated = files.filter(file => GENERATED_NAME.test(file))
+  const orphans = generated.filter(file => !used.has(file)).sort()
 
   console.log(`${path.relative(process.cwd(), IMAGES_DIR)}: всего ${files.length} файлов`)
-  console.log(`Собрано админкой: ${generated.length}, остальные ${files.length - generated.length} не трогаем`)
+  console.log(
+    `Собрано админкой: ${generated.length}, остальные ${files.length - generated.length} не трогаем`,
+  )
 
   if (orphans.length === 0) {
     console.log('\nЛишнего нет.')
@@ -66,12 +69,12 @@ const run = async () => {
     return
   }
 
-  await Promise.all(orphans.map((name) => unlink(path.join(IMAGES_DIR, name))))
+  await Promise.all(orphans.map(name => unlink(path.join(IMAGES_DIR, name))))
 
   console.log(`Удалено ${orphans.length} файлов, освобождено ${formatSize(total)}.`)
 }
 
-run().catch((error) => {
+run().catch(error => {
   console.error('Не вышло:', error.message)
   process.exitCode = 1
 })

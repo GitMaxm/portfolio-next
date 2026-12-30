@@ -1,6 +1,6 @@
-import { getLevelClass } from '../lib/getLevelClass';
-import { SkillIcon } from './SkillIcon';
-import type { ISkillCardProps } from './types';
+import { getLevelClass } from '../lib/getLevelClass'
+import { SkillIcon } from './SkillIcon'
+import type { ISkillCardProps } from './types'
 
 export const SkillCard = ({
   skill,
@@ -8,7 +8,6 @@ export const SkillCard = ({
   showLevel = true,
   headingAs: Heading = 'h3',
 }: ISkillCardProps) => {
-
   return (
     <li className={compact ? 'skill-card skill-card--compact' : 'skill-card'}>
       <div className="skill-header">
@@ -21,13 +20,9 @@ export const SkillCard = ({
           />
         </div>
         <Heading className="skill-name">{skill.name}</Heading>
-        {showLevel && (
-          <span className={`skill-level ${getLevelClass(skill.level)}`}>
-            {skill.level}
-          </span>
-        )}
+        {showLevel && <span className={`skill-level ${getLevelClass(skill.level)}`}>{skill.level}</span>}
       </div>
       {!compact && <p className="skill-description">{skill.description}</p>}
     </li>
-  );
-};
+  )
+}

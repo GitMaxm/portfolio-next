@@ -1,48 +1,47 @@
-import type { NextRequest } from 'next/server';
+import type { NextRequest } from 'next/server'
 
-import { MAX_IMAGE_SIZE } from '@/shared/config';
+import { MAX_IMAGE_SIZE } from '@/shared/config'
 
-import { baseNameFromFile, isSupportedImage, saveCaseImage, saveProjectImage } from '../_lib/projectImage';
+import { baseNameFromFile, isSupportedImage, saveCaseImage, saveProjectImage } from '../_lib/projectImage'
 
-const badRequest = (message: string) =>
-  Response.json({ error: message }, { status: 400 });
+const badRequest = (message: string) => Response.json({ error: message }, { status: 400 })
 
 export async function POST(request: NextRequest) {
-  let formData: FormData;
+  let formData: FormData
 
   try {
-    formData = await request.formData();
+    formData = await request.formData()
   } catch {
-    return badRequest('Ожидается форма с файлом');
+    return badRequest('Ожидается форма с файлом')
   }
 
-  const file = formData.get('file');
+  const file = formData.get('file')
 
   if (!(file instanceof File)) {
-    return badRequest('Файл не передан');
+    return badRequest('Файл не передан')
   }
 
   if (file.size === 0) {
-    return badRequest('Файл пустой');
+    return badRequest('Файл пустой')
   }
 
   if (file.size > MAX_IMAGE_SIZE) {
-    return badRequest(`Файл больше ${Math.round(MAX_IMAGE_SIZE / 1024 / 1024)} МБ`);
+    return badRequest(`Файл больше ${Math.round(MAX_IMAGE_SIZE / 1024 / 1024)} МБ`)
   }
 
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  const bytes = new Uint8Array(await file.arrayBuffer())
 
   if (!isSupportedImage(bytes)) {
-    return badRequest('Это не картинка. Подойдут JPEG, PNG, WebP, AVIF или GIF');
+    return badRequest('Это не картинка. Подойдут JPEG, PNG, WebP, AVIF или GIF')
   }
 
   try {
     if (formData.get('purpose') === 'case') {
-      return Response.json(await saveCaseImage(bytes, baseNameFromFile(file.name)));
+      return Response.json(await saveCaseImage(bytes, baseNameFromFile(file.name)))
     }
 
-    return Response.json(await saveProjectImage(bytes, baseNameFromFile(file.name)));
+    return Response.json(await saveProjectImage(bytes, baseNameFromFile(file.name)))
   } catch {
-    return Response.json({ error: 'Не удалось обработать картинку' }, { status: 500 });
+    return Response.json({ error: 'Не удалось обработать картинку' }, { status: 500 })
   }
 }

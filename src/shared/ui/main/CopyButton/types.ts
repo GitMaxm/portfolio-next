@@ -1,6 +1,5 @@
 export interface ICopyButtonProps {
+  value: string
 
-  value: string;
-
-  label: string;
+  label: string
 }

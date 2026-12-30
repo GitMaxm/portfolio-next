@@ -1,12 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata } from 'next'
 
-import { ProjectForm } from "@/features/admin/project-manager";
-import { ButtonLink, PageHeader } from "@/shared/ui/admin";
+import { ProjectForm } from '@/features/admin/project-manager'
+import { ButtonLink, PageHeader } from '@/shared/ui/admin'
 
-export const metadata: Metadata = { title: 'Новый проект' };
+export const metadata: Metadata = { title: 'Новый проект' }
 
 export default function AdminProjectAdd() {
-
   return (
     <>
       <PageHeader
@@ -15,7 +14,7 @@ export default function AdminProjectAdd() {
         actions={<ButtonLink href="/admin/projects/">К списку</ButtonLink>}
       />
 
-      <ProjectForm mode="create"/>
+      <ProjectForm mode="create" />
     </>
-  );
+  )
 }

@@ -16,7 +16,6 @@ export const ProjectImageField = ({
   onCapture,
   onRemove,
 }: IProjectImageFieldProps) => {
-
   return (
     <FormField label="Обложка">
       <div className={styles.imageRow}>
@@ -30,9 +29,8 @@ export const ProjectImageField = ({
 
         <div className={styles.imageAside}>
           <p className={styles.imageNote}>
-            При сохранении проекта сервер обрежет обложку до 4 : 3
-            и подготовит две версии для списка ({preview.width} × {preview.height}) и для страницы
-            проекта ({main.width} × {main.height}).
+            При сохранении проекта сервер обрежет обложку до 4 : 3 и подготовит две версии для списка (
+            {preview.width} × {preview.height}) и для страницы проекта ({main.width} × {main.height}).
           </p>
 
           {pendingCover && <p className={styles.imageNote}>Новая обложка пока не сохранена.</p>}
@@ -46,9 +44,7 @@ export const ProjectImageField = ({
             Снять скриншот сайта
           </Button>
 
-          <span className={styles.imageHint}>
-            Скриншот снимается со «Ссылки на проект»
-          </span>
+          <span className={styles.imageHint}>Скриншот снимается со «Ссылки на проект»</span>
         </div>
       </div>
     </FormField>

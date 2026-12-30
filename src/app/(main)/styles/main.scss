@@ -19,7 +19,11 @@
   font-weight: 500;
   line-height: 1;
   cursor: pointer;
-  transition: background-color var(--hover), border-color var(--hover), color var(--hover), transform 0.16s var(--ease-out);
+  transition:
+    background-color var(--hover),
+    border-color var(--hover),
+    color var(--hover),
+    transform 0.16s var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {

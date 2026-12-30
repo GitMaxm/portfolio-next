@@ -1,4 +1,4 @@
 export interface IBtnGitHubProps {
-  gitHubLink: string;
-  primary?: boolean;
+  gitHubLink: string
+  primary?: boolean
 }

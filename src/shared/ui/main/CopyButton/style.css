@@ -11,7 +11,9 @@
   color: var(--text-color);
   font-size: 15px;
   cursor: pointer;
-  transition: border-color var(--hover), color var(--hover);
+  transition:
+    border-color var(--hover),
+    color var(--hover);
 }
 
 @media (hover: hover) and (pointer: fine) {

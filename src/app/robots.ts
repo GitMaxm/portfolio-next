@@ -1,8 +1,8 @@
-import type { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next'
 
-import { SITE_URL } from '@/shared/config';
+import { SITE_URL } from '@/shared/config'
 
-export const dynamic = 'force-static';
+export const dynamic = 'force-static'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -13,5 +13,5 @@ export default function robots(): MetadataRoute.Robots {
       disallow: '/admin/',
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
-  };
+  }
 }
