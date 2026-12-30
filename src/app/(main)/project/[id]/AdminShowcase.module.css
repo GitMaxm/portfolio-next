@@ -155,14 +155,6 @@
   opacity: 0;
 }
 
-.viewer .slides {
-  display: contents;
-}
-
-.viewer .slides img[aria-hidden='true'] {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .demo .options button,
   .options svg,

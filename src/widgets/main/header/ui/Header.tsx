@@ -1,8 +1,11 @@
 import './style.css'
 
+import background from './header-bg.webp'
+
 export const Header = () => {
   return (
     <header className="header">
+      <link rel="preload" as="image" href={background.src} fetchPriority="high" />
       <div className="container header__wrapper">
         <p className="header__status">
           <span className="header__dot" aria-hidden="true" />

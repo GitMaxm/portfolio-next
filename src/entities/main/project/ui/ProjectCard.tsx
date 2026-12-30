@@ -1,8 +1,6 @@
 import './style.css'
 
-import Image from 'next/image'
-
-import { PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL } from '@/shared/config'
+import { assetPath, PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL } from '@/shared/config'
 
 import type { IProjectLinks } from '../model/types'
 import { ProjectLink } from './ProjectLink'
@@ -22,7 +20,7 @@ const getLinksLabel = ({ preview, gitHub }: IProjectLinks): string | null => {
   return gitHub ? 'Код на GitHub' : null
 }
 
-export const ProjectCard = ({ project, previewUrl }: IProjectCardProps) => {
+export const ProjectCard = ({ project, previewUrl, priority }: IProjectCardProps) => {
   const cover = project.image?.preview ?? project.image?.main
   const linksLabel = getLinksLabel(project.links)
   const tools = (project.tools ?? []).filter(tool => tool !== project.stack)
@@ -32,7 +30,15 @@ export const ProjectCard = ({ project, previewUrl }: IProjectCardProps) => {
       <ProjectLink href={`/project/${project.id}/`}>
         {(cover || previewUrl) && (
           <div className="project-img-container">
-            <Image
+            <img
+              loading={priority ? 'eager' : 'lazy'}
+              fetchPriority={priority ? 'high' : 'auto'}
+              srcSet={
+                process.env.NODE_ENV === 'production' && !previewUrl && cover
+                  ? `${assetPath('/img/cards/' + cover)} 480w, ${PROJECT_IMAGES_URL + cover} 800w`
+                  : undefined
+              }
+              sizes={priority ? '(max-width: 660px) calc(100vw - 32px), 400px' : 'auto, 400px'}
               src={previewUrl ?? PROJECT_IMAGES_URL + cover}
               alt=""
               width={PROJECT_IMAGE_SIZES.preview.width}

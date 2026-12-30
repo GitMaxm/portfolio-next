@@ -1,7 +1,6 @@
 import './style.css'
 
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi'
 
@@ -175,13 +174,19 @@ export default async function ProjectPage({ params }: IProjectPageProps) {
                     <span className="browser__url">{getDisplayUrl(project.links.preview)}</span>
                   </div>
                 )}
-                <Image
+                <img
+                  srcSet={
+                    project.image?.preview && project.image.main
+                      ? `${PROJECT_IMAGES_URL + project.image.preview} 800w, ${PROJECT_IMAGES_URL + cover} 1600w`
+                      : undefined
+                  }
+                  sizes="(max-width: 960px) calc(100vw - 32px), 650px"
                   src={PROJECT_IMAGES_URL + cover}
                   alt={`Скриншот проекта «${project.title}»`}
                   width={PROJECT_IMAGE_SIZES.main.width}
                   height={PROJECT_IMAGE_SIZES.main.height}
                   className="browser__img"
-                  priority
+                  fetchPriority="high"
                 />
               </figure>
             )}

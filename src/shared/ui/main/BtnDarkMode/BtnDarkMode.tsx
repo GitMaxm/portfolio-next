@@ -17,8 +17,22 @@ export const BtnDarkMode = () => {
       aria-label="Тёмная тема"
       aria-pressed={isDark ?? undefined}
     >
-      <img src={assetPath('/img/icons/dark-mode/sun.svg')} alt="" className="dark-mode-btn__icon" />
-      <img src={assetPath('/img/icons/dark-mode/moon.svg')} alt="" className="dark-mode-btn__icon" />
+      <img
+        src={assetPath('/img/icons/dark-mode/sun.svg')}
+        alt=""
+        width={16}
+        height={16}
+        fetchPriority="low"
+        className="dark-mode-btn__icon"
+      />
+      <img
+        src={assetPath('/img/icons/dark-mode/moon.svg')}
+        alt=""
+        width={16}
+        height={16}
+        fetchPriority="low"
+        className="dark-mode-btn__icon"
+      />
     </button>
   )
 }

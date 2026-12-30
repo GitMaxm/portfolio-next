@@ -3,23 +3,32 @@
 import { type ReactNode, useRef, useState } from 'react'
 import { FiMaximize2, FiX } from 'react-icons/fi'
 
-import { PROJECT_IMAGES_URL } from '@/shared/config'
+import { assetPath, PROJECT_IMAGES_URL } from '@/shared/config'
 
 import styles from './AdminShowcase.module.css'
 
 interface IScreenshotProps {
   title: string
+  fullSrc: string
   children: ReactNode
   id?: string
 }
 
-export const Screenshot = ({ title, children, id }: IScreenshotProps) => {
+export const Screenshot = ({ title, children, fullSrc, id }: IScreenshotProps) => {
+  const [open, setOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
 
   return (
     <>
       <figure id={id} className={styles.frame} aria-live="polite">
-        <button type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog">
+        <button
+          type="button"
+          onClick={() => {
+            setOpen(true)
+            dialog.current?.showModal()
+          }}
+          aria-haspopup="dialog"
+        >
           {children}
           <span>
             <FiMaximize2 aria-hidden />
@@ -30,6 +39,7 @@ export const Screenshot = ({ title, children, id }: IScreenshotProps) => {
       <dialog
         className={styles.viewer}
         ref={dialog}
+        onClose={() => setOpen(false)}
         aria-label={title}
         onClick={event => {
           if (event.target === event.currentTarget) {
@@ -44,7 +54,7 @@ export const Screenshot = ({ title, children, id }: IScreenshotProps) => {
           </button>
         </header>
         <div key={title} tabIndex={0} role="region" aria-label="Увеличенный скриншот">
-          {children}
+          {open && <img src={fullSrc} alt={title} />}
         </div>
       </dialog>
     </>
@@ -67,8 +77,18 @@ export const CaseGallery = ({ title, images }: ICaseGalleryProps) => {
 
   return (
     <>
-      <Screenshot title={label}>
-        <img src={PROJECT_IMAGES_URL + images[index]} alt={label} loading="lazy" />
+      <Screenshot title={label} fullSrc={PROJECT_IMAGES_URL + images[index]}>
+        <img
+          src={PROJECT_IMAGES_URL + images[index]}
+          srcSet={
+            process.env.NODE_ENV === 'production'
+              ? `${assetPath('/img/cases/' + images[index])} 768w, ${PROJECT_IMAGES_URL + images[index]} 1280w`
+              : undefined
+          }
+          sizes="(max-width: 900px) calc(100vw - 32px), 740px"
+          alt={label}
+          loading="lazy"
+        />
       </Screenshot>
       {images.length > 1 && (
         <div className={styles.thumbs} role="group" aria-label={`Скриншоты. ${title}`}>
@@ -80,7 +100,15 @@ export const CaseGallery = ({ title, images }: ICaseGalleryProps) => {
               aria-label={`Скриншот ${i + 1} из ${images.length}`}
               onClick={() => setIndex(i)}
             >
-              <img src={PROJECT_IMAGES_URL + image} alt="" loading="lazy" />
+              <img
+                src={
+                  process.env.NODE_ENV === 'production'
+                    ? assetPath('/img/thumbs/' + image)
+                    : PROJECT_IMAGES_URL + image
+                }
+                alt=""
+                loading="lazy"
+              />
             </button>
           ))}
         </div>

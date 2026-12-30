@@ -40,6 +40,8 @@ const screens = [
 
 export const AdminShowcase = () => {
   const [selected, setSelected] = useState(0)
+  const [requested, setRequested] = useState(0)
+  const [loaded, setLoaded] = useState<number[]>([])
   const screen = screens[selected]
 
   return (
@@ -59,7 +61,12 @@ export const AdminShowcase = () => {
               aria-label={title}
               aria-pressed={selected === index}
               aria-controls="admin-screen"
-              onClick={() => setSelected(index)}
+              onClick={() => {
+                setRequested(index)
+                if (loaded.includes(index)) {
+                  setSelected(index)
+                }
+              }}
             >
               <span className={styles.label}>
                 {title}
@@ -79,11 +86,26 @@ export const AdminShowcase = () => {
           ))}
         </div>
 
-        <Screenshot id="admin-screen" title={screen.title}>
+        <Screenshot id="admin-screen" fullSrc={screen.image.src} title={screen.title}>
           <span className={styles.slides} style={{ aspectRatio: screen.image.width / screen.image.height }}>
-            {screens.map(({ image, alt }, index) => (
-              <Image key={image.src} src={image} alt={alt} aria-hidden={selected !== index} />
-            ))}
+            {screens.map(
+              ({ image, alt }, index) =>
+                (index === requested || index === selected || loaded.includes(index)) && (
+                  <Image
+                    key={image.src}
+                    src={image}
+                    alt={alt}
+                    aria-hidden={selected !== index}
+                    loading={index === requested && index !== selected ? 'eager' : 'lazy'}
+                    onLoad={() => {
+                      setLoaded(previous => (previous.includes(index) ? previous : [...previous, index]))
+                      if (index === requested) {
+                        setSelected(index)
+                      }
+                    }}
+                  />
+                ),
+            )}
           </span>
         </Screenshot>
       </div>

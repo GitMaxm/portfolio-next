@@ -13,13 +13,13 @@
   position: absolute;
   inset: 0;
   background-image:
-    url('./header-bg.png'), radial-gradient(560px circle at 76% 46%, rgba(92, 98, 236, 0.2), transparent 70%);
+    url('./header-bg.webp'), radial-gradient(560px circle at 76% 46%, rgba(92, 98, 236, 0.2), transparent 70%);
   background-repeat: no-repeat;
   background-size: 760px, auto;
   background-position:
     right 4% center,
     center;
-  animation: text-focus-in 0.9s var(--ease-out) both;
+  animation: text-focus-in 0.9s var(--ease-out) backwards;
 }
 
 .header__wrapper {

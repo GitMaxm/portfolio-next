@@ -15,6 +15,14 @@ export const About = () => {
         <figure className="about-card">
           <img
             src={assetPath('/img/about/me.webp')}
+            srcSet={
+              process.env.NODE_ENV === 'production'
+                ? `${assetPath('/img/about/me-small.webp')} 256w, ${assetPath('/img/about/me.webp')} 480w`
+                : undefined
+            }
+            sizes="(max-width: 900px) 128px, 280px"
+            loading="lazy"
+            decoding="async"
             alt="Максим Иваненко, фронтенд-разработчик"
             className="about-img"
             width={260}

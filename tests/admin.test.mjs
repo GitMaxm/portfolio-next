@@ -143,9 +143,11 @@ test('Портфолио в Chrome на отдельной копии данны
       const demo = page.locator('#admin-demo')
       const choices = demo.getByRole('group').getByRole('button')
       assert.equal(await choices.count(), 4)
+      assert.equal(await demo.locator('img').count(), 1)
       const images = new Set()
       for (const choice of await choices.all()) {
         await choice.click()
+        await choice.and(demo.locator('[aria-pressed="true"]')).waitFor()
         await demo.locator('figure img[aria-hidden="false"]').evaluate(image => image.decode())
         images.add(await demo.locator('figure img[aria-hidden="false"]').getAttribute('src'))
       }
