@@ -1,11 +1,11 @@
 import './style.css';
 
 import Image from 'next/image';
-import Link from 'next/link';
 
 import { PROJECT_IMAGE_SIZES, PROJECT_IMAGES_URL } from '@/shared/config';
 
 import type { IProjectLinks } from '../model/types';
+import { ProjectLink } from './ProjectLink';
 import type { IProjectCardProps } from './types';
 
 const VISIBLE_TOOLS = 4;
@@ -29,7 +29,7 @@ export const ProjectCard = ({ project }: IProjectCardProps) => {
 
   return (
     <li className="project">
-      <Link href={`/project/${project.id}`}>
+      <ProjectLink href={`/project/${project.id}/`}>
         {cover && (
           <div className="project-img-container">
             <Image
@@ -63,7 +63,7 @@ export const ProjectCard = ({ project }: IProjectCardProps) => {
             </ul>
           )}
         </div>
-      </Link>
+      </ProjectLink>
     </li>
   );
 }

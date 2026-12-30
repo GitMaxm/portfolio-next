@@ -144,3 +144,12 @@
   color: var(--accent);
 }
 
+@media (max-width: 359px) {
+  .about-img {
+    grid-row: auto;
+  }
+
+  .about-card__links {
+    grid-column: 1 / -1;
+  }
+}

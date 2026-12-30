@@ -75,6 +75,12 @@ a.contact-card__value:focus-visible {
   z-index: 1;
 }
 
+.contact-card .copy-btn::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
 .contact-card__hint {
   margin-top: auto;
   font-size: var(--text-xs);

@@ -1,17 +1,17 @@
 import './style.css';
 
-import type { Metadata } from 'next';
-
 import { CONTACTS } from "@/shared/config";
 import { CopyButton, SectionHead } from "@/shared/ui/main";
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../pageMetadata';
+
+export const metadata = pageMetadata({
   title: 'Контакты',
   description:
     'Связаться с фронтенд-разработчиком Максимом Иваненко: Telegram и почта. ' +
     'Москва, открыт к работе над новыми и существующими проектами.',
-  alternates: { canonical: '/contacts/' },
-};
+  path: '/contacts/',
+});
 
 const [emailLocal, emailDomain] = CONTACTS.email.split('@');
 const [gitHubHost, gitHubUser] = CONTACTS.gitHubLink.replace('https://', '').split('/');

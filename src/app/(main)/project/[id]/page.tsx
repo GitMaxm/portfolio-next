@@ -2,15 +2,15 @@ import './style.css';
 
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FiArrowLeft, FiArrowUpRight } from 'react-icons/fi';
 
-import { type IProject, ProjectCard, projectsContent } from '@/entities/main/project';
-import { PROJECT_IMAGE_SIZES, PROJECT_IMAGES_DIR, PROJECT_IMAGES_URL } from '@/shared/config';
+import { type IProject, ProjectCard, ProjectLink, projectsContent } from '@/entities/main/project';
+import { IMAGE_PIXEL_RATIO, PROJECT_IMAGE_SIZES, PROJECT_IMAGES_DIR, PROJECT_IMAGES_URL } from '@/shared/config';
 import { BtnGitHub } from '@/shared/ui/main';
 import { ContactCta } from '@/widgets/main/contact-cta';
 
+import { pageMetadata } from '../../pageMetadata';
 import type { IProjectPageProps } from './types';
 
 export const dynamicParams = false;
@@ -42,25 +42,20 @@ export async function generateMetadata({ params }: IProjectPageProps): Promise<M
 
   const cover = project.image?.main ?? project.image?.preview;
 
-  return {
+  const size = project.image?.main ? PROJECT_IMAGE_SIZES.main : PROJECT_IMAGE_SIZES.preview;
+
+  return pageMetadata({
     title: project.title,
     description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: 'article',
-      title: project.title,
-      description,
-      url: path,
-      images: cover
-        ? [{
-          url: `/${PROJECT_IMAGES_DIR}/${cover}`,
-          width: PROJECT_IMAGE_SIZES.main.width * 2,
-          height: PROJECT_IMAGE_SIZES.main.height * 2,
-          alt: project.title,
-        }]
-        : undefined,
-    },
-  };
+    path,
+    type: 'article',
+    image: cover ? {
+      url: `/${PROJECT_IMAGES_DIR}/${cover}`,
+      width: size.width * IMAGE_PIXEL_RATIO,
+      height: size.height * IMAGE_PIXEL_RATIO,
+      alt: project.title,
+    } : undefined,
+  });
 }
 
 const getDisplayUrl = (url: string): string => {
@@ -104,10 +99,10 @@ export default async function ProjectPage({ params }: IProjectPageProps) {
     <main id="main">
       <div className="section">
         <div className="container">
-          <Link href="/projects/" className="project-page__back">
+          <ProjectLink href="/projects/" className="project-page__back">
             <FiArrowLeft aria-hidden/>
             Все проекты
-          </Link>
+          </ProjectLink>
 
           <article className="project-page">
             <header className="project-page__info">

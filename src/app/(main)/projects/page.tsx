@@ -1,16 +1,16 @@
-import type { Metadata } from 'next';
-
 import { projectsContent } from '@/entities/main/project';
 import { FilteredProjectList } from '@/features/main/project-filter';
 import { SectionHead } from '@/shared/ui/main';
 
-export const metadata: Metadata = {
+import { pageMetadata } from '../pageMetadata';
+
+export const metadata = pageMetadata({
   title: 'Проекты',
   description:
     'Работы фронтенд-разработчика Максима Иваненко: вёрстка лендингов, веб-приложения ' +
     'на React и Next.js и нативные приложения. Демо и исходный код на GitHub.',
-  alternates: { canonical: '/projects/' },
-};
+  path: '/projects/',
+});
 
 const ProjectsPage = () => {
   const projects = projectsContent.getProjects();

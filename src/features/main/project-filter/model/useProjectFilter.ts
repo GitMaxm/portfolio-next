@@ -8,14 +8,15 @@ export const useFilterNavigation = () => {
   const pathname = usePathname();
 
   return (filter: string) => {
-    const params = filter === 'all' ? '' : `?stack=${filter}`;
+    const params = filter === 'all' ? '' : `?stack=${encodeURIComponent(filter)}`;
 
     router.push(pathname + params);
   };
 };
 
 export const useProjectFilter = (projects: IProject[]) => {
-  const activeFilter = useSearchParams().get('stack') || 'all';
+  const stack = useSearchParams().get('stack')?.trim().toLowerCase();
+  const activeFilter = projects.find(project => project.stack.toLowerCase() === stack)?.stack || 'all';
 
   const handleFilterClick = useFilterNavigation();
 

@@ -49,18 +49,24 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
       return;
     }
 
-    const form = e.currentTarget;
+    const data = new FormData(e.currentTarget);
+    const name = getFormString(data, 'name').trim();
+    const description = getFormString(data, 'description').trim();
+
+    if (!name || !description) {
+      await swalError('Заполните поле', !name ? 'Укажите название' : 'Добавьте описание');
+
+      return;
+    }
 
     // Флаг снимаем только в catch: после успеха уходим со страницы, и до
     // перехода форма должна оставаться заблокированной.
     setIsSubmitting(true);
 
     try {
-      const data = new FormData(form);
-
       const skillData: TSkillDraft = {
-        name: getFormString(data, 'name').trim(),
-        description: getFormString(data, 'description').trim(),
+        name,
+        description,
         level: getFormString(data, 'level') as TSkillLevel,
         iconPath,
         iconColor,

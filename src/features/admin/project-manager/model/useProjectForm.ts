@@ -133,7 +133,15 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
       return;
     }
 
-    const form = e.currentTarget;
+    const data = new FormData(e.currentTarget);
+    const title = getFormString(data, 'title').trim();
+    const description = getFormString(data, 'description').trim();
+
+    if (!title || !description) {
+      await swalError('Заполните поле', !title ? 'Укажите название' : 'Добавьте описание');
+
+      return;
+    }
 
     if (!image.main && !image.preview) {
       await swalError('Нет обложки', 'Перетащите картинку или снимите скриншот сайта');
@@ -144,12 +152,10 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
     setIsSubmitting(true);
 
     try {
-      const data = new FormData(form);
-
       const projectData: TProjectDraft = {
-        title: getFormString(data, 'title').trim(),
+        title,
         stack: getFormString(data, 'stack'),
-        description: getFormString(data, 'description').trim(),
+        description,
         tools: [...selectedTools],
         ...(selectedLibraries.size > 0 ? { libraries: [...selectedLibraries] } : {}),
         image,

@@ -10,4 +10,5 @@ export type {
   TProjectStack,
 } from './model/types'
 export { ProjectCard } from './ui/ProjectCard'
+export { ProjectLink } from './ui/ProjectLink'
 export type { IProjectCardProps } from './ui/types'
