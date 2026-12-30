@@ -14,8 +14,37 @@
   overflow-wrap: anywhere;
 
   h2 {
-    margin-bottom: 14px;
     font: 600 15px $font-mono;
+  }
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.languages {
+  display: flex;
+  padding: 3px;
+  background: $color-bg-secondary;
+  border-radius: $radius-md;
+
+  button {
+    padding: 7px 10px;
+    color: $color-muted;
+    font: 500 12px $font-mono;
+    border-radius: $radius-sm;
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] {
+    color: $color-accent-text;
+    background: $color-bg;
+    box-shadow: $shadow-sm;
   }
 }
 

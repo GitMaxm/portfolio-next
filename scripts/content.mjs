@@ -9,6 +9,8 @@ export const readContent = async (file = contentFile) => JSON.parse(await readFi
 
 const text = value => typeof value === 'string' && value.trim().length > 0
 const list = value => Array.isArray(value) && value.every(text)
+const validTranslations = (item, fields) =>
+  fields.every(field => item?.[field] === undefined || text(item[field]))
 const validId = id => (text(id) || Number.isSafeInteger(id)) && /^[\w-]+$/.test(String(id))
 const validLink = value => {
   try {
@@ -44,6 +46,10 @@ export function inspectContent(data) {
         if (!text(item?.[field])) {
           error(`заполните ${field}`)
         }
+      }
+
+      if (!validTranslations(item, [key === 'skills' ? 'nameEn' : 'titleEn', 'descriptionEn'])) {
+        error('проверьте английский перевод')
       }
 
       if (key === 'skills') {
@@ -85,6 +91,9 @@ export function inspectContent(data) {
         for (const [position, block] of (item?.blocks ?? []).entries()) {
           if (!text(block?.title) || !text(block?.text)) {
             error(`заполните заголовок и текст блока ${position + 1}`)
+          }
+          if (!validTranslations(block, ['titleEn', 'textEn'])) {
+            error(`проверьте английский перевод блока ${position + 1}`)
           }
           if (block?.images !== undefined && (!list(block.images) || block.image !== undefined)) {
             error(`проверьте изображения блока ${position + 1}`)

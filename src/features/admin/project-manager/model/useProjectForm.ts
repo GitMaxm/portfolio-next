@@ -45,6 +45,8 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
     (project?.blocks ?? []).map((block, index) => ({
       title: block.title,
       text: block.text,
+      titleEn: block.titleEn,
+      textEn: block.textEn,
       key: String(index),
       attachments: caseImages(block),
     })),
@@ -212,6 +214,8 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
         savedBlocks.push({
           title: block.title.trim(),
           text: block.text.trim(),
+          titleEn: block.titleEn?.trim() || undefined,
+          textEn: block.textEn?.trim() || undefined,
           ...(images.length ? { images } : {}),
         })
       }
@@ -219,6 +223,8 @@ export const useProjectForm = (project?: IProject, mode: TProjectFormMode = 'edi
       const projectData: TProjectDraft = {
         ...(savedBlocks.length ? { blocks: savedBlocks } : {}),
         title,
+        titleEn: getFormString(data, 'titleEn').trim() || undefined,
+        descriptionEn: getFormString(data, 'descriptionEn').trim() || undefined,
         stack: getFormString(data, 'stack'),
         description,
         tools: [...selectedTools],

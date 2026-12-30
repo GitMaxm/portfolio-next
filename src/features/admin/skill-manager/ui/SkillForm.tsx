@@ -1,7 +1,9 @@
 'use client'
 
+import { useState } from 'react'
+
 import { SKILL_CATEGORIES, SKILL_LEVELS, SkillIcon } from '@/entities/main/skill'
-import { EditorForm, FormField } from '@/shared/ui/admin'
+import { EditorForm, EnglishFields, FormField } from '@/shared/ui/admin'
 
 import type { ISkillFormProps } from '../model/types'
 import { useSkillForm } from '../model/useSkillForm'
@@ -20,6 +22,9 @@ export const SkillForm = ({ skill, mode = 'edit' }: ISkillFormProps) => {
     handleFormSubmit,
     handleCancelClick,
   } = useSkillForm(skill, mode)
+
+  const [nameEn, setNameEn] = useState(skill?.nameEn ?? '')
+  const [descriptionEn, setDescriptionEn] = useState(skill?.descriptionEn ?? '')
 
   return (
     <EditorForm
@@ -70,6 +75,14 @@ export const SkillForm = ({ skill, mode = 'edit' }: ISkillFormProps) => {
           defaultValue={skill?.description ?? ''}
         />
       </FormField>
+
+      <EnglishFields
+        kind="skill"
+        title={nameEn}
+        text={descriptionEn}
+        onTitleChange={setNameEn}
+        onTextChange={setDescriptionEn}
+      />
 
       <FormField htmlFor="s-icon" label="Иконка">
         <p className={styles.hint}>

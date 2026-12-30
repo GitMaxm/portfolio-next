@@ -11,6 +11,24 @@ test('Проверка контента не пропускает некорре
   const cases = [
     [
       data => {
+        data.projects[0].descriptionEn = 47
+      },
+      /английский перевод/,
+    ],
+    [
+      data => {
+        data.skills[0].nameEn = ' '
+      },
+      /английский перевод/,
+    ],
+    [
+      data => {
+        data.projects[0].blocks = [{ title: 'Пример', text: 'Текст', textEn: [] }]
+      },
+      /английский перевод блока/,
+    ],
+    [
+      data => {
         data.projects[0].blocks = [{ title: 'Пример', text: 'Текст', images: ['ok.webp', '../bad.webp'] }]
       },
       /имя файла/,

@@ -1,6 +1,6 @@
 import type { ICaseBlock, IProject, IProjectImage, TProjectId } from '@/entities/main/project'
 
-export interface IEditableBlock extends Pick<ICaseBlock, 'title' | 'text'> {
+export interface IEditableBlock extends Pick<ICaseBlock, 'title' | 'text' | 'titleEn' | 'textEn'> {
   key: string
   attachments: (string | File)[]
 }

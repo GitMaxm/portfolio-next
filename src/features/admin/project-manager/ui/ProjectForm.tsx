@@ -3,7 +3,8 @@
 import { useState } from 'react'
 
 import { LIBRARIES_LIST, ProjectCard, STACK_OPTIONS, TOOLS_LIST } from '@/entities/main/project'
-import { EditorForm, FormField } from '@/shared/ui/admin'
+import type { TLocale } from '@/shared/config'
+import { EditorForm, EnglishFields, FormField } from '@/shared/ui/admin'
 
 import type { IProjectFormProps } from '../model/types'
 import { useProjectForm } from '../model/useProjectForm'
@@ -40,6 +41,9 @@ export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
   const [title, setTitle] = useState(project?.title ?? '')
   const [stack, setStack] = useState(project?.stack ?? 'HTML')
   const [description, setDescription] = useState(project?.description ?? '')
+  const [titleEn, setTitleEn] = useState(project?.titleEn ?? '')
+  const [descriptionEn, setDescriptionEn] = useState(project?.descriptionEn ?? '')
+  const [locale, setLocale] = useState<TLocale>('ru')
   const [gitHub, setGitHub] = useState(project?.links.gitHub ?? '')
 
   return (
@@ -94,11 +98,19 @@ export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
             id="f-desc"
             name="description"
             required
-            placeholder="Что это за проект и что в нём интересного"
+            placeholder="Что вы реализовали и как это работает"
             value={description}
             onChange={event => setDescription(event.target.value)}
           />
         </FormField>
+
+        <EnglishFields
+          kind="project"
+          title={titleEn}
+          text={descriptionEn}
+          onTitleChange={setTitleEn}
+          onTextChange={setDescriptionEn}
+        />
 
         <ProjectImageField
           image={image}
@@ -129,14 +141,27 @@ export const ProjectForm = ({ project, mode = 'edit' }: IProjectFormProps) => {
       </EditorForm>
 
       <aside className={styles.preview}>
-        <h2>Предпросмотр карточки</h2>
+        <div className={styles.previewHead}>
+          <h2>Предпросмотр карточки</h2>
+          <div className={styles.languages} role="group" aria-label="Язык карточки">
+            {(['ru', 'en'] as const).map(lang => (
+              <button type="button" key={lang} aria-pressed={lang === locale} onClick={() => setLocale(lang)}>
+                {lang.toUpperCase()}
+              </button>
+            ))}
+          </div>
+        </div>
         <ul inert>
           <ProjectCard
+            locale={locale}
             previewUrl={pendingCover?.url}
             project={{
               id: project?.id ?? 'preview',
-              title: title.trim() || 'Название проекта',
-              description: description.trim(),
+              title:
+                (locale === 'en' && titleEn.trim()) ||
+                title.trim() ||
+                (locale === 'en' ? 'Project name' : 'Название проекта'),
+              description: (locale === 'en' && descriptionEn.trim()) || description.trim(),
               stack,
               tools: [...selectedTools],
               links: { gitHub: gitHub.trim(), preview: previewLink.trim() },

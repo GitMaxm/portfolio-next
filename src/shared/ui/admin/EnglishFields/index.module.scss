@@ -1,0 +1,47 @@
+@use '@/shared/styles/variablesAdmin' as *;
+
+.translation {
+  min-width: 0;
+  border: $border;
+  border-radius: $radius-md;
+  background: $color-canvas;
+
+  > summary {
+    flex-wrap: wrap;
+    padding: 13px;
+    color: $color-text;
+  }
+
+  summary span {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 400;
+    color: $color-muted;
+  }
+}
+
+.inputs {
+  display: grid;
+  gap: 14px;
+  padding: 14px;
+  border-top: $border;
+  background: $color-bg;
+  border-radius: 0 0 $radius-md $radius-md;
+
+  p {
+    color: $color-muted;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    margin-top: 6px;
+    font-weight: 400;
+  }
+}

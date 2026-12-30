@@ -108,6 +108,32 @@ test('Портфолио в Chrome на отдельной копии данны
     assert.deepEqual(await page.evaluate(() => window.resizeWidths), [320, 320])
   })
 
+  await t.test('Переключение языка сохраняет страницу, фильтр, якорь и порядок подборки', async () => {
+    await page.setViewportSize({ width: 320, height: 740 })
+    await open('/#projects')
+    await page.locator('.nav-language').click()
+    await page.waitForURL('**/en/#projects')
+    await page.locator('html[lang="en"] .nav-language').waitFor()
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320)
+    assert.deepEqual(
+      await page.locator('.project a').evaluateAll(links => links.map(link => link.getAttribute('href'))),
+      initial.homepage.projectIds.map(id => '/en/project/' + id + '/'),
+    )
+    await open('/projects/?stack=' + encodeURIComponent(project.stack))
+    await page.locator('.nav-language').click()
+    await page.waitForURL('**/en/projects/?stack=*')
+    await page.locator('.project-filter [aria-pressed=true]:not(:first-child)').waitFor()
+    await page.locator('.project a').first().click()
+    await page.waitForURL('**/en/project/*/?stack=*')
+    const english = new URL(page.url())
+    await page.locator('.nav-language').click()
+    await page.waitForURL(base + english.pathname.slice(3) + english.search)
+    await page.locator('html[lang="ru"] .project-page__back').click()
+    await page.waitForURL('**/projects/?stack=*')
+    assert.equal(new URL(page.url()).searchParams.get('stack'), project.stack)
+    await page.setViewportSize({ width: 1280, height: 800 })
+  })
+
   await t.test(
     'Наведение на карточки работает только с мышью, фильтры доступны касанием и клавиатурой',
     async () => {
@@ -207,12 +233,19 @@ test('Портфолио в Chrome на отдельной копии данны
     const group = skill.category === 'core' ? 'tools' : 'core'
     await open(path)
     await page.fill('#s-name', 'Test skill')
+    await page.locator('summary').filter({ hasText: 'Английская версия' }).click()
+    await page.fill('[name=nameEn]', 'English skill')
+    await page.fill('[name=descriptionEn]', 'Skill details')
     await page.selectOption('#s-category', group)
     await button('Сохранить').click()
     await page.waitForURL('**/admin/skills/')
     await open(path)
     assert.equal(await page.inputValue('#s-category'), group)
     assert.equal(await page.inputValue('#s-name'), 'Test skill')
+    assert.equal(await page.inputValue('[name=nameEn]'), 'English skill')
+    assert.equal(await page.inputValue('[name=descriptionEn]'), 'Skill details')
+    await open('/en/')
+    await page.getByText('English skill', { exact: true }).waitFor()
   })
 
   await t.test('Конкурентные записи, лимит копий и отказ при повреждении', async () => {
@@ -256,6 +289,36 @@ test('Портфолио в Chrome на отдельной копии данны
     assert.equal(latest.entries.length, 5)
   })
 
+  await t.test('Перевод карточки сохраняется, а пустые поля возвращают русский текст', async () => {
+    await open(edit)
+    const title = await page.inputValue('#f-title')
+    const description = await page.inputValue('#f-desc')
+    const toggle = page.locator('summary').filter({ hasText: 'Английская версия' }).first()
+    await toggle.click()
+    await page.fill('[name=titleEn]', '  English project  ')
+    await page.fill('[name=descriptionEn]', 'English description')
+    await button('EN').click()
+    assert.equal(await page.locator('.project__title').innerText(), 'English project')
+    await button('RU').click()
+    assert.equal(await page.locator('.project__title').innerText(), title)
+    await toggle.click()
+    await button('Сохранить').click()
+    await page.waitForURL('**/admin/projects/')
+    const englishPath = '/en/project/' + project.id + '/'
+    await open(englishPath)
+    assert.equal(await page.locator('h1').innerText(), 'English project')
+    assert.equal(await page.locator('.project-page__lead').innerText(), 'English description')
+    await open(edit)
+    await toggle.click()
+    await page.fill('[name=titleEn]', '   ')
+    await page.fill('[name=descriptionEn]', '')
+    await button('Сохранить').click()
+    await page.waitForURL('**/admin/projects/')
+    await open(englishPath)
+    assert.equal(await page.locator('h1').innerText(), title)
+    assert.equal(await page.locator('.project-page__lead').textContent(), description)
+  })
+
   await t.test('Кейс сохраняет порядок, скриншот и восстановление после удаления', async () => {
     const current = async () => (await content()).projects.find(item => item.id === project.id)
     const previous = (await current()).blocks ?? []
@@ -267,8 +330,17 @@ test('Портфолио в Chrome на отдельной копии данны
     await open(edit)
     for (const title of ['Вводная', 'Пример']) {
       await button('Добавить блок').click()
-      await editor.getByLabel('Заголовок').last().fill(title)
-      await editor.getByLabel('Текст').last().fill('Текст блока')
+      await editor.getByLabel('Заголовок', { exact: true }).last().fill(title)
+      await editor.getByLabel('Текст', { exact: true }).last().fill('Текст блока')
+      await editor.locator('summary').filter({ hasText: 'Английская версия' }).last().click()
+      await editor
+        .getByLabel('Заголовок на английском')
+        .last()
+        .fill(title === 'Вводная' ? 'Intro' : 'Example')
+      await editor
+        .getByLabel('Текст на английском')
+        .last()
+        .fill(title === 'Вводная' ? 'Intro text' : 'Example text')
     }
     const buffer = await readFile(path.join(dir, 'public/img/about/me.webp'))
     await editor
@@ -286,6 +358,16 @@ test('Портфолио в Chrome на отдельной копии данны
       saved.slice(-2).map(block => block.title),
       ['Пример', 'Вводная'],
     )
+    assert.deepEqual(
+      saved.slice(-2).map(block => block.titleEn),
+      ['Example', 'Intro'],
+    )
+    await open('/en/project/' + project.id + '/')
+    assert.deepEqual((await page.locator('.project-case h2').allTextContents()).slice(-2), [
+      'Example',
+      'Intro',
+    ])
+    await page.getByText('Example text', { exact: true }).waitFor()
     const [name, other] = saved.at(-2).images
     assert.equal(saved.at(-2).images.length, 2)
     assert.match(name, /^case-second-/)

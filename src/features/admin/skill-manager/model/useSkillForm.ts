@@ -68,6 +68,8 @@ export const useSkillForm = (skill?: ISkill, mode: TSkillFormMode = 'edit') => {
     try {
       const skillData: TSkillDraft = {
         name,
+        nameEn: getFormString(data, 'nameEn').trim() || undefined,
+        descriptionEn: getFormString(data, 'descriptionEn').trim() || undefined,
         description,
         category: getFormString(data, 'category') as TSkillCategory,
         level: getFormString(data, 'level') as TSkillLevel,

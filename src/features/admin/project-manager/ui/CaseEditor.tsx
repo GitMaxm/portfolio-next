@@ -3,7 +3,7 @@ import { FiChevronDown, FiChevronLeft, FiChevronRight, FiChevronUp, FiTrash2, Fi
 
 import { ACCEPTED_IMAGE_TYPES, IMAGE_ACCEPT, MAX_IMAGE_SIZE, PROJECT_IMAGES_URL } from '@/shared/config'
 import { swalConfirm, swalError } from '@/shared/lib'
-import { Button } from '@/shared/ui/admin'
+import { Button, EnglishFields } from '@/shared/ui/admin'
 
 import type { IEditableBlock } from '../model/types'
 import styles from './CaseEditor.module.scss'
@@ -126,7 +126,7 @@ export const CaseEditor = ({ blocks, onChange }: ICaseEditorProps) => {
   }
 
   const remove = async (block: IEditableBlock) => {
-    if (block.title || block.text || block.attachments.length) {
+    if (block.title || block.text || block.titleEn || block.textEn || block.attachments.length) {
       const result = await swalConfirm('Удалить блок?', block.title, 'Удалить')
       if (!result.isConfirmed) {
         return
@@ -175,6 +175,13 @@ export const CaseEditor = ({ blocks, onChange }: ICaseEditorProps) => {
                     onChange={event => update({ text: event.target.value })}
                   />
                 </label>
+                <EnglishFields
+                  kind="block"
+                  title={block.titleEn ?? ''}
+                  text={block.textEn ?? ''}
+                  onTitleChange={titleEn => update({ titleEn })}
+                  onTextChange={textEn => update({ textEn })}
+                />
                 <Attachments items={block.attachments} onChange={attachments => update({ attachments })} />
               </div>
             </details>
