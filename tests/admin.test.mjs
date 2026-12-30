@@ -88,6 +88,26 @@ test('Портфолио в Chrome на отдельной копии данны
     await page.setViewportSize({ width: 1280, height: 800 })
   })
 
+  await t.test('При сужении окна до 320 px страница проекта помещается уже в первом кадре', async () => {
+    await page.setViewportSize({ width: 1440, height: 910 })
+    await open('/project/' + project.id + '/')
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      window.resizeWidths = new Promise(resolve => {
+        window.addEventListener(
+          'resize',
+          () => {
+            const first = document.documentElement.scrollWidth
+            requestAnimationFrame(() => resolve([first, document.documentElement.scrollWidth]))
+          },
+          { once: true },
+        )
+      })
+    })
+    await page.setViewportSize({ width: 320, height: 780 })
+    assert.deepEqual(await page.evaluate(() => window.resizeWidths), [320, 320])
+  })
+
   await t.test(
     'Наведение на карточки работает только с мышью, фильтры доступны касанием и клавиатурой',
     async () => {
