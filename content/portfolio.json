@@ -103,7 +103,7 @@
         "React Router",
         "react-toastify"
       ],
-      "description": "Собрал на React таблицу заявок и формы для их добавления и редактирования. Для демо написал имитацию API. При первом запуске она берёт заявки из JSON, а изменения сохраняет в localStorage.",
+      "description": "Собрал на React CRM для заявок на курсы. В демо можно заполнить форму случайными данными, создать заявку и взять её в работу. Таблица и счётчики обновятся без перезагрузки страницы.",
       "links": {
         "gitHub": "https://github.com/GitMaxm/react-crm",
         "preview": "https://gitmaxm.github.io/react-crm/"
@@ -114,14 +114,29 @@
       },
       "blocks": [
         {
-          "title": "Фильтры и счётчики статусов",
-          "text": "Таблицу фильтрую одновременно по курсу и статусу, а счётчики считаю по всем заявкам. Если взять новую заявку в работу, она исчезнет из списка «Новый», и оба счётчика изменятся. Выбранные фильтры сохраняю отдельно в localStorage, чтобы после перезагрузки открыть ту же выборку.",
+          "title": "От формы до таблицы",
+          "text": "При создании заявка получает номер, дату и статус «Новый». Когда пользователь открывает заявку, React Router передаёт её номер из адреса страницы. Форма работает с копией данных, поэтому правки попадают в таблицу только после сохранения.",
+          "titleEn": "From form to table",
+          "textEn": "Each inquiry starts with an ID, a date and the New status. When someone opens an inquiry, React Router reads its ID from the URL. The form edits a local copy, so changes only appear in the table after saving.",
+          "images": [
+            "react-crm-edit-c7e13eec.png"
+          ]
+        },
+        {
+          "title": "Фильтры и счётчики",
+          "text": "Таблицу фильтрую по курсу и статусу, а счётчики рассчитываю по всем заявкам. Если взять заявку в работу, она исчезнет из списка новых и оба счётчика изменятся. Выбранные фильтры сохраняю отдельно, чтобы после перезагрузки открыть ту же выборку.",
           "titleEn": "Filters and status counts",
-          "textEn": "The table filters by both course and status, while the counters cover all inquiries. Moving an inquiry from New to In progress removes it from the New list and updates both counts. I save the filters separately in localStorage to restore the same view after a reload."
+          "textEn": "I filter the table by course and status but calculate counts across all inquiries. Moving an inquiry from New to In progress removes it from the New list and updates both counts. I save filters separately to restore the same view after a reload."
+        },
+        {
+          "title": "Как работает демо без сервера",
+          "text": "Загрузку, создание, изменение и удаление заявок вынес в отдельный модуль. Он имитирует задержку сети, при первом запуске читает данные из JSON, а затем хранит их в localStorage. После сохранения React обновляет общий список и показывает уведомление.",
+          "titleEn": "How the demo runs without a server",
+          "textEn": "I built a mock API to load, create, update and delete inquiries. It simulates network latency, loads sample data from JSON on first use and stores changes in localStorage. Once a save succeeds, React updates the shared list and shows a notification."
         }
       ],
       "titleEn": "Course inquiry CRM",
-      "descriptionEn": "I built a React table and forms for adding and editing course inquiries. A mock API loads sample records from JSON on first use and saves changes in localStorage."
+      "descriptionEn": "I built a React CRM for course inquiries. In the demo you can fill the form with sample data, create an inquiry and mark it as in progress. The table and counters update without a page reload."
     },
     {
       "id": "todo-react",
@@ -274,7 +289,7 @@
         "SwiftUI",
         "AppKit"
       ],
-      "description": "Приложение для macOS: панель выезжает из выреза экрана MacBook и держит под рукой скриншоты, буфер обмена, файлы и запущенные dev-серверы. Что умеет последняя версия, написано в README на GitHub. Сделано с помощью ИИ-инструментов.",
+      "description": "Панель для macOS выезжает из выреза экрана MacBook. В ней можно найти недавний скриншот, вернуться к скопированному тексту, временно оставить файлы или открыть локальный проект. Сделано с помощью ИИ-инструментов.",
       "links": {
         "gitHub": "https://github.com/GitMaxm/shtorka-app",
         "preview": ""
@@ -284,7 +299,30 @@
         "preview": "shtorka-cover-6e6af18a-card.webp"
       },
       "titleEn": "Shtorka",
-      "descriptionEn": "A macOS panel that slides out of the MacBook notch for quick access to screenshots, clipboard history, files and running dev servers. The GitHub README lists the latest features. Built with the help of AI tools."
+      "descriptionEn": "A macOS panel that slides out of the MacBook notch. It lets you find recent screenshots, retrieve copied text, set files aside and open local projects. Built with the help of AI tools.",
+      "blocks": [
+        {
+          "title": "Панель поверх полноэкранных приложений",
+          "text": "Интерфейс собрал на SwiftUI, а для окна использовал NSPanel из AppKit. Когда курсор подходит к верхнему краю экрана по центру, панель открывается на этом мониторе. После выхода из сна macOS иногда перестаёт показывать окно поверх полноэкранных приложений. Чтобы вернуть панель, я пересоздаю только окно и переношу в него прежнее содержимое.",
+          "titleEn": "A panel that works in full screen",
+          "textEn": "I built the interface in SwiftUI and hosted it in an AppKit NSPanel. Moving the pointer to the top center of a display opens the panel on that screen. After waking from sleep, macOS can stop showing the window over full-screen apps. I recreate just the window and move the existing view into it."
+        },
+        {
+          "title": "Какой проект занимает порт",
+          "text": "В фоне Шторка с помощью lsof находит процессы, которые слушают TCP-порты. По команде запуска она отличает Vite от Next.js, а из имени рабочей папки берёт название проекта. Прямо из карточки можно открыть сайт в браузере или остановить сервер.",
+          "titleEn": "Which project is using that port?",
+          "textEn": "Shtorka runs lsof in the background to find processes listening on TCP ports. It tells Vite and Next.js apart by their launch commands and uses the working directory name to identify the project. You can open the site in a browser or stop the dev server from its card.",
+          "images": [
+            "shtorka-ports-c6aafe9a.png"
+          ]
+        },
+        {
+          "title": "Что остаётся в истории буфера обмена",
+          "text": "Шторка отслеживает изменения буфера через NSPasteboard. Если менеджер паролей пометил запись как конфиденциальную, она не попадает в историю. Остальные записи хранятся в памяти, а на диск попадают только те, которые пользователь закрепил.",
+          "titleEn": "What stays in clipboard history",
+          "textEn": "Shtorka monitors the clipboard through NSPasteboard. It skips entries that password managers mark as confidential, keeps the rest in memory and writes only pinned items to disk."
+        }
+      ]
     },
     {
       "id": "portfolio",
