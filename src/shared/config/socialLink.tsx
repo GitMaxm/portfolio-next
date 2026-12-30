@@ -8,11 +8,11 @@ export const SOCIAL_LINKS: ISocialLink[] = [
   {
     title: 'Telegram',
     url: CONTACTS.telegramLink,
-    icon: <SiTelegram />,
+    icon: <SiTelegram aria-hidden />,
   },
   {
     title: 'GitHub',
     url: CONTACTS.gitHubLink,
-    icon: <SiGithub />,
+    icon: <SiGithub aria-hidden />,
   },
 ]
